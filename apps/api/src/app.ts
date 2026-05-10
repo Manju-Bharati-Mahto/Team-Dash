@@ -17,7 +17,7 @@ import { success } from "./shared/apiResponse.js";
 
 export const app = express();
 
-app.use(cors({ origin: env.WEB_ORIGIN }));
+app.use(cors({ origin: env.WEB_ORIGIN, credentials: true }));
 app.use(express.json());
 
 app.get("/api/health", (_req, res) => {

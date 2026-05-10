@@ -2,7 +2,10 @@ import type { ErrorRequestHandler } from "express";
 
 function statusForCode(code: string) {
   if (code === "VALIDATION_ERROR") return 400;
+  if (code === "AUTH_REQUIRED") return 401;
+  if (code === "FORBIDDEN") return 403;
   if (code === "NOT_FOUND") return 404;
+  if (code === "CONFLICT") return 409;
   if (code === "NOT_IMPLEMENTED") return 501;
   return 500;
 }
