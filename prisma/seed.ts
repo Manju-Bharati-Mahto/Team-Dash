@@ -1,4 +1,5 @@
 import { PrismaClient } from "@prisma/client";
+import { hashPassword } from "../apps/api/src/modules/auth/password.js";
 
 const prisma = new PrismaClient();
 
@@ -78,18 +79,20 @@ async function main() {
   await prisma.trip.deleteMany({ where: { id: demoTripId } });
   await prisma.savedDestination.deleteMany({ where: { userId: demoUserId } });
 
+  const demoPasswordHash = await hashPassword("traveloop-demo-2026");
+
   const user = await prisma.user.upsert({
     where: { id: demoUserId },
     update: {
       email: "demo@traveloop.local",
       displayName: "Maya Rao",
-      passwordHash: "phase-2-will-hash-passwords"
+      passwordHash: demoPasswordHash
     },
     create: {
       id: demoUserId,
       email: "demo@traveloop.local",
       displayName: "Maya Rao",
-      passwordHash: "phase-2-will-hash-passwords",
+      passwordHash: demoPasswordHash,
       profile: {
         create: {
           homeCity: "Bengaluru",
