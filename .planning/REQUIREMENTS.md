@@ -16,11 +16,11 @@
 
 ### Authentication
 
-- [ ] **AUTH-01**: User can sign up with required profile/account fields and password validation.
-- [ ] **AUTH-02**: User can log in with email/password and receives useful validation errors.
-- [ ] **AUTH-03**: User session persists across refresh and protects authenticated routes.
-- [ ] **AUTH-04**: User can log out.
-- [ ] **AUTH-05**: Passwords are securely hashed and never stored in plaintext.
+- [x] **AUTH-01**: User can sign up with required profile/account fields and password validation.
+- [x] **AUTH-02**: User can log in with email/password and receives useful validation errors.
+- [x] **AUTH-03**: User session persists across refresh and protects authenticated routes.
+- [x] **AUTH-04**: User can log out.
+- [x] **AUTH-05**: Passwords are securely hashed and never stored in plaintext.
 
 ### Dashboard And Trips
 
@@ -111,11 +111,11 @@
 | FOUND-04 | Phase 1 | Complete |
 | FOUND-05 | Phase 1 | Complete |
 | FOUND-06 | Phase 1 | Complete |
-| AUTH-01 | Phase 2 | Pending |
-| AUTH-02 | Phase 2 | Pending |
-| AUTH-03 | Phase 2 | Pending |
-| AUTH-04 | Phase 2 | Pending |
-| AUTH-05 | Phase 2 | Pending |
+| AUTH-01 | Phase 2 | Complete |
+| AUTH-02 | Phase 2 | Complete |
+| AUTH-03 | Phase 2 | Complete |
+| AUTH-04 | Phase 2 | Complete |
+| AUTH-05 | Phase 2 | Complete |
 | TRIP-01 | Phase 2 | Pending |
 | TRIP-02 | Phase 2 | Pending |
 | TRIP-03 | Phase 2 | Pending |

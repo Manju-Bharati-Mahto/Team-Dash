@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: ready_to_execute
-last_updated: "2026-05-10T11:09:55.853Z"
+last_updated: "2026-05-10T11:21:04.097Z"
 progress:
   total_phases: 7
   completed_phases: 1
   total_plans: 11
-  completed_plans: 6
-  percent: 55
+  completed_plans: 7
+  percent: 64
 ---
 
 # GSD State: Traveloop Hackathon App
@@ -19,7 +19,7 @@ progress:
 See: `.planning/PROJECT.md` (updated 2026-05-10)
 
 **Core value:** Users can create a multi-city trip, build a day-wise itinerary with activities and budgets, and review/share that plan through a polished, database-backed Traveloop interface.
-**Current focus:** Phase 2: Login, dashboard, create trip, my trips
+**Current focus:** Phase 02 — login-dashboard-create-trip-my-trips
 
 ## Workflow
 
@@ -36,7 +36,7 @@ See: `.planning/PROJECT.md` (updated 2026-05-10)
 | Phase | Name | Status |
 |-------|------|--------|
 | 1 | Foundation + database | Complete - 6/6 plans verified |
-| 2 | Login, dashboard, create trip, my trips | Ready to execute - 5/5 plans ready |
+| 2 | Login, dashboard, create trip, my trips | In Progress - 1/5 plans complete |
 | 3 | Itinerary builder, itinerary view, city search, activity search | Pending |
 | 4 | Trip budget and packing checklist | Pending |
 | 5 | Shared itinerary, profile/settings, trip notes/journal | Pending |
@@ -53,3 +53,20 @@ See: `.planning/PROJECT.md` (updated 2026-05-10)
 ## Next Step
 
 `$gsd-execute-phase 2`
+
+## Decisions
+
+- 2026-05-10: Use built-in Node crypto for scrypt password hashing and HMAC session signing rather than adding auth dependencies.
+- 2026-05-10: Return only safe user/profile DTOs from auth and user endpoints, keeping passwordHash server-side.
+
+## Performance Metrics
+
+| Phase | Plan | Duration | Tasks | Files |
+|-------|------|----------|-------|-------|
+| 02 | 01 | 6min | 4 | 11 |
+
+## Last Session
+
+- **Timestamp:** 2026-05-10T11:19:53Z
+- **Stopped At:** Completed 02-01-PLAN.md
+- **Resume File:** None
