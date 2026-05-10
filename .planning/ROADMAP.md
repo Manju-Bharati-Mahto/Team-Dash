@@ -88,6 +88,29 @@
 - Create trip
 - My trips
 
+**Plan Breakdown**:
+
+**Wave 1**
+- `02-01` - Secure email/password authentication, httpOnly cookie sessions, auth middleware, and login-compatible demo seed password.
+
+**Wave 2 *(blocked on Wave 1 completion)***
+- `02-02` - Trip schema compatibility migration plus ownership-safe trip, dashboard, and recommended destination APIs.
+
+**Wave 3 *(blocked on Waves 1-2 completion)***
+- `02-03` - Frontend auth client, route gate, login page, and registration page.
+
+**Wave 4 *(blocked on Wave 3 completion)***
+- `02-04` - Authenticated dashboard, create-trip, and my-trips pages with functional trip actions and responsive visual polish.
+
+**Wave 5 *(blocked on Wave 4 completion)***
+- `02-05` - Final static verification, browser UAT, visual reference review, and README demo notes.
+
+**Cross-cutting constraints:**
+- Use email/password only with signed httpOnly cookies; do not add OAuth or token storage in localStorage/sessionStorage.
+- Enforce trip ownership in backend APIs with `ownerId` checks for all private trip reads, updates, and deletes.
+- Follow the actual supplied Phase 2 visual files and Traveloop brand DNA; do not invent alternate layouts or screens.
+- Persist only Phase 2-supported trip fields; do not expand schema for visual-only `travelStyle` or `travelers`.
+
 ### Phase 3: Itinerary Builder, Itinerary View, City Search, Activity Search
 
 **Goal:** Deliver Traveloop's central planning experience: users can discover cities/activities, build ordered multi-city stops, assign activities, and review a structured itinerary.
