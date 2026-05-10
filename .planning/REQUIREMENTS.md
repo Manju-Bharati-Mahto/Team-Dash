@@ -24,11 +24,11 @@
 
 ### Dashboard And Trips
 
-- [ ] **TRIP-01**: User can view a dashboard/home page with recent trips, recommended destinations, quick planning action, and budget highlights.
-- [ ] **TRIP-02**: User can create a trip with name, start date, end date, description, destination/place field, and optional cover photo metadata.
-- [ ] **TRIP-03**: User can view all owned trips in a my-trips list grouped or filterable by ongoing, upcoming, and completed states.
-- [ ] **TRIP-04**: User can view trip cards showing name, date range, destination count, summary, and cover image.
-- [ ] **TRIP-05**: User can edit, view, and delete only trips they own.
+- [x] **TRIP-01**: User can view a dashboard/home page with recent trips, recommended destinations, quick planning action, and budget highlights.
+- [x] **TRIP-02**: User can create a trip with name, start date, end date, description, destination/place field, and optional cover photo metadata.
+- [x] **TRIP-03**: User can view all owned trips in a my-trips list grouped or filterable by ongoing, upcoming, and completed states.
+- [x] **TRIP-04**: User can view trip cards showing name, date range, destination count, summary, and cover image.
+- [x] **TRIP-05**: User can edit, view, and delete only trips they own.
 
 ### Itinerary And Search
 
@@ -116,11 +116,11 @@
 | AUTH-03 | Phase 2 | Complete |
 | AUTH-04 | Phase 2 | Complete |
 | AUTH-05 | Phase 2 | Complete |
-| TRIP-01 | Phase 2 | Pending |
-| TRIP-02 | Phase 2 | Pending |
-| TRIP-03 | Phase 2 | Pending |
-| TRIP-04 | Phase 2 | Pending |
-| TRIP-05 | Phase 2 | Pending |
+| TRIP-01 | Phase 2 | Complete |
+| TRIP-02 | Phase 2 | Complete |
+| TRIP-03 | Phase 2 | Complete |
+| TRIP-04 | Phase 2 | Complete |
+| TRIP-05 | Phase 2 | Complete |
 | ITIN-01 | Phase 3 | Pending |
 | ITIN-02 | Phase 3 | Pending |
 | ITIN-03 | Phase 3 | Pending |
