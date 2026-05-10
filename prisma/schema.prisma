@@ -90,6 +90,8 @@ model Trip {
   id           String        @id @default(cuid())
   ownerId      String
   name         String
+  destinationName String?
+  summary      String?
   status       TripStatus    @default(DRAFT)
   startDate    DateTime
   endDate      DateTime

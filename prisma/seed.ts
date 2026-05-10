@@ -137,6 +137,8 @@ async function main() {
       id: demoTripId,
       ownerId: user.id,
       name: "Spring Cities Circuit",
+      destinationName: "Kyoto, Barcelona, Lisbon",
+      summary: "A spring route through walkable cities, food neighborhoods, and design-rich mornings.",
       status: "PLANNED",
       startDate: new Date("2026-04-05T00:00:00.000Z"),
       endDate: new Date("2026-04-18T00:00:00.000Z"),
