@@ -5,6 +5,7 @@ import { AuthProvider, useAuth } from "./auth/AuthContext";
 import { CreateTripPage } from "./pages/CreateTripPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LoginPage } from "./pages/LoginPage";
+import { MyTripsPage } from "./pages/MyTripsPage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { useEffect, useState } from "react";
 import "./styles/phase2.css";
@@ -112,6 +113,8 @@ function AppRoutes() {
         <DashboardPage user={user} onNavigate={navigate} />
       ) : route === "/trips/new" ? (
         <CreateTripPage onNavigate={navigate} />
+      ) : route === "/trips" ? (
+        <MyTripsPage onNavigate={navigate} />
       ) : (
         <Phase2Placeholder route={route} />
       )}
