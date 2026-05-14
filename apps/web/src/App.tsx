@@ -2,6 +2,7 @@ import { AppShell } from "./components/AppShell";
 import { PageScaffold } from "./components/PageScaffold";
 import { SurfaceCard } from "./components/SurfaceCard";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
+import { DashboardPage } from "./pages/DashboardPage";
 import { LoginPage } from "./pages/LoginPage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { useEffect, useState } from "react";
@@ -106,7 +107,11 @@ function AppRoutes() {
         void logout().then(() => navigate("/login"));
       }}
     >
-      <Phase2Placeholder route={route} />
+      {route === "/dashboard" ? (
+        <DashboardPage user={user} onNavigate={navigate} />
+      ) : (
+        <Phase2Placeholder route={route} />
+      )}
     </AppShell>
   );
 }
