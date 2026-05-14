@@ -1,6 +1,4 @@
 import { AppShell } from "./components/AppShell";
-import { PageScaffold } from "./components/PageScaffold";
-import { SurfaceCard } from "./components/SurfaceCard";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
 import { CreateTripPage } from "./pages/CreateTripPage";
 import { DashboardPage } from "./pages/DashboardPage";
@@ -22,45 +20,6 @@ function currentPath() {
 function navigate(path: AppPath) {
   window.history.pushState({}, "", path);
   window.dispatchEvent(new PopStateEvent("popstate"));
-}
-
-function Phase2Placeholder({ route }: { route: AppPath }) {
-  const page =
-    route === "/trips/new"
-      ? {
-          eyebrow: "Create trip",
-          title: "Plan a new trip",
-          description: "The create-trip page will save destination and date details in the next slice.",
-          action: "Create trip"
-        }
-      : route === "/trips"
-        ? {
-            eyebrow: "My trips",
-            title: "My trips",
-            description: "Your owned trip list will appear here with view, edit, and delete actions.",
-            action: "Plan a new trip"
-          }
-        : {
-            eyebrow: "Dashboard",
-            title: "Welcome back to Traveloop",
-            description: "Your recent trips and recommended destinations will appear here.",
-            action: "Plan a trip"
-          };
-
-  return (
-    <PageScaffold
-      eyebrow={page.eyebrow}
-      title={page.title}
-      description={page.description}
-      toolbar={<button type="button">{page.action}</button>}
-    >
-      <SurfaceCard className="route-card">
-        <p className="route-phase">Phase 2</p>
-        <h2>{page.title}</h2>
-        <p>{route}</p>
-      </SurfaceCard>
-    </PageScaffold>
-  );
 }
 
 function AppRoutes() {
@@ -115,9 +74,7 @@ function AppRoutes() {
         <CreateTripPage onNavigate={navigate} />
       ) : route === "/trips" ? (
         <MyTripsPage onNavigate={navigate} />
-      ) : (
-        <Phase2Placeholder route={route} />
-      )}
+      ) : null}
     </AppShell>
   );
 }

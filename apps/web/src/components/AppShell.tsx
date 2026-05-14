@@ -11,9 +11,8 @@ type AppShellProps = {
 };
 
 export function AppShell({ activePath, children, onLogout, user }: AppShellProps) {
-  const navRoutes = traveloopRoutes.filter(
-    (route) => route.phase === 2 && route.path !== "/login" && route.path !== "/register"
-  );
+  const navRoutes = traveloopRoutes.filter((route) => route.phase === 2 && ["/dashboard", "/trips"].includes(route.path));
+  const activeNavPath = activePath.startsWith("/trips") ? "/trips" : "/dashboard";
 
   return (
     <div className="app-shell">
@@ -27,7 +26,7 @@ export function AppShell({ activePath, children, onLogout, user }: AppShellProps
             <a
               key={route.id}
               href={route.path}
-              aria-current={activePath === route.path ? "page" : undefined}
+              aria-current={activeNavPath === route.path ? "page" : undefined}
             >
               {route.label}
             </a>

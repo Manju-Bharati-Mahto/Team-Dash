@@ -104,11 +104,6 @@ textarea:focus-visible {
   white-space: nowrap;
 }
 
-.top-nav a:first-child {
-  color: var(--color-accent);
-  background: rgba(94, 107, 82, 0.1);
-}
-
 .header-actions {
   display: flex;
   gap: var(--space-sm);

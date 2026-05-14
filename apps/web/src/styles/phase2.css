@@ -1,4 +1,3 @@
-.auth-placeholder,
 .auth-loading {
   display: grid;
   min-height: 100vh;
@@ -8,7 +7,6 @@
   text-align: center;
 }
 
-.auth-placeholder a,
 .auth-loading span {
   color: var(--color-accent);
   font-weight: 600;
@@ -1294,6 +1292,47 @@
 }
 
 @media (max-width: 980px) {
+  .traveler-toolbar,
+  .create-form-grid,
+  .create-form-footer,
+  .budget-strip,
+  .trip-card-grid,
+  .suggestion-grid,
+  .upcoming-grid,
+  .completed-grid,
+  .page-state-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .destination-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .traveler-toolbar .search-control,
+  .create-form-grid .full-width,
+  .create-form-footer .form-error,
+  .skeleton-wide {
+    grid-column: 1 / -1;
+  }
+
+  .create-hero {
+    background-size: cover;
+  }
+
+  .owned-trip-card.feature,
+  .owned-trip-card.medium {
+    grid-template-columns: 1fr;
+  }
+
+  .owned-trip-card.compact {
+    grid-template-columns: minmax(160px, 0.8fr) minmax(0, 1fr);
+  }
+
+  .floating-plan-button {
+    right: var(--space-lg);
+    bottom: var(--space-lg);
+  }
+
   .auth-page {
     padding: var(--space-md);
   }
@@ -1331,6 +1370,111 @@
 }
 
 @media (max-width: 640px) {
+  .app-shell {
+    padding: var(--space-md) var(--space-md) var(--space-xl);
+  }
+
+  .app-header {
+    flex-wrap: wrap;
+  }
+
+  .wordmark {
+    flex: 1 0 auto;
+    font-size: 24px;
+  }
+
+  .top-nav {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .header-actions {
+    margin-left: auto;
+  }
+
+  .traveler-page {
+    gap: var(--space-lg);
+  }
+
+  .dashboard-hero,
+  .create-hero,
+  .my-trips-header {
+    border-radius: 20px;
+    padding: var(--space-lg);
+  }
+
+  .dashboard-hero {
+    min-height: 360px;
+  }
+
+  .dashboard-hero h1,
+  .create-hero-copy h1,
+  .my-trips-header h1 {
+    font-size: 36px;
+  }
+
+  .traveler-toolbar,
+  .destination-card-grid,
+  .create-form-grid,
+  .create-form-footer,
+  .budget-strip,
+  .trip-card-grid,
+  .suggestion-grid,
+  .upcoming-grid,
+  .completed-grid,
+  .page-state-grid,
+  .trip-detail-panel dl,
+  .owned-trip-card.compact {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar-button,
+  .toolbar-select,
+  .search-control {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .section-heading-row,
+  .my-trips-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .my-trips-header button,
+  .create-form-footer button,
+  .floating-plan-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .floating-plan-button {
+    position: static;
+    border-radius: 8px;
+  }
+
+  .destination-card {
+    min-height: 250px;
+  }
+
+  .owned-trip-image img,
+  .owned-trip-card.feature .owned-trip-image img,
+  .owned-trip-card.compact .owned-trip-image img {
+    min-height: 210px;
+  }
+
+  .owned-trip-body,
+  .trip-detail-panel,
+  .edit-trip-modal,
+  .delete-modal {
+    padding: var(--space-lg);
+  }
+
+  .modal-backdrop {
+    align-items: end;
+    padding: var(--space-md);
+  }
+
   .auth-visual-panel,
   .auth-form-panel {
     padding: var(--space-lg);
