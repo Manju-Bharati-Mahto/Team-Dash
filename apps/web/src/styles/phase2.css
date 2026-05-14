@@ -1,0 +1,20 @@
+.auth-placeholder,
+.auth-loading {
+  display: grid;
+  min-height: 100vh;
+  place-content: center;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  text-align: center;
+}
+
+.auth-placeholder a,
+.auth-loading span {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.top-nav a[aria-current="page"] {
+  color: var(--color-accent);
+  background: rgba(94, 107, 82, 0.1);
+}

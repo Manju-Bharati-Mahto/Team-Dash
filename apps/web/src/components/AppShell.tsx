@@ -1,13 +1,19 @@
-import { Bell, Compass, UserCircle } from "lucide-react";
+import { Bell, Compass, LogOut, UserCircle } from "lucide-react";
 import type { ReactNode } from "react";
 import { traveloopRoutes } from "../routes/routeInventory";
+import type { CurrentUser } from "../auth/AuthContext";
 
 type AppShellProps = {
   children: ReactNode;
+  activePath: string;
+  user: CurrentUser;
+  onLogout: () => void;
 };
 
-export function AppShell({ children }: AppShellProps) {
-  const navRoutes = traveloopRoutes.filter((route) => !route.deferred).slice(0, 6);
+export function AppShell({ activePath, children, onLogout, user }: AppShellProps) {
+  const navRoutes = traveloopRoutes.filter(
+    (route) => route.phase === 2 && route.path !== "/login" && route.path !== "/register"
+  );
 
   return (
     <div className="app-shell">
@@ -18,7 +24,11 @@ export function AppShell({ children }: AppShellProps) {
         </a>
         <nav className="top-nav" aria-label="Traveloop routes">
           {navRoutes.map((route) => (
-            <a key={route.id} href={route.path}>
+            <a
+              key={route.id}
+              href={route.path}
+              aria-current={activePath === route.path ? "page" : undefined}
+            >
               {route.label}
             </a>
           ))}
@@ -27,8 +37,11 @@ export function AppShell({ children }: AppShellProps) {
           <button className="icon-button" type="button" aria-label="Notifications">
             <Bell aria-hidden="true" size={20} />
           </button>
-          <button className="icon-button" type="button" aria-label="Profile">
+          <button className="icon-button" type="button" aria-label={`Profile for ${user.displayName}`}>
             <UserCircle aria-hidden="true" size={20} />
+          </button>
+          <button className="icon-button" type="button" onClick={onLogout} aria-label="Log out">
+            <LogOut aria-hidden="true" size={20} />
           </button>
         </div>
       </header>
