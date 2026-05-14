@@ -9,7 +9,7 @@
 | Phase | Name | Goal | Requirements | Status |
 |-------|------|------|--------------|--------|
 | 1 | Foundation + database | Establish app skeleton, local relational database, schema, seed data, API conventions, and visual foundations | FOUND-01..FOUND-06 | Complete |
-| 2 | Login, dashboard, create trip, my trips | Deliver authenticated trip ownership and the first usable traveler loop | AUTH-01..AUTH-05, TRIP-01..TRIP-05 | In Progress - 3/5 plans complete |
+| 2 | Login, dashboard, create trip, my trips | Deliver authenticated trip ownership and the first usable traveler loop | AUTH-01..AUTH-05, TRIP-01..TRIP-05 | In Progress - 4/5 plans complete |
 | 3 | Itinerary builder, itinerary view, city search, activity search | Deliver the core trip-planning workflow with stops, activities, search, and day-wise review | ITIN-01..ITIN-05, SRCH-01..SRCH-06 | Pending |
 | 4 | Trip budget and packing checklist | Add cost visibility and packing organization to each trip | BUDG-01..BUDG-04, PACK-01..PACK-05 | Pending |
 | 5 | Shared itinerary, profile/settings, trip notes/journal | Add sharing, account preferences, saved destinations, and trip notes | SHARE-01..SHARE-04, PROF-01..PROF-03, NOTE-01..NOTE-03 | Pending |
@@ -67,7 +67,7 @@
 
 ### Phase 2: Login, Dashboard, Create Trip, My Trips
 
-**Status:** In Progress - 3/5 plans complete
+**Status:** In Progress - 4/5 plans complete
 
 **Goal:** Deliver authenticated user access plus the first complete trip-management loop: sign up/login, see dashboard, create a trip, and manage owned trips.
 **Mode:** mvp
@@ -102,7 +102,7 @@
 - `02-03` - Complete - Frontend auth client, route gate, login page, and registration page.
 
 **Wave 4 *(blocked on Wave 3 completion)***
-- `02-04` - Authenticated dashboard, create-trip, and my-trips pages with functional trip actions and responsive visual polish.
+- `02-04` - Complete - Authenticated dashboard, create-trip, and my-trips pages with functional trip actions and responsive visual polish.
 
 **Wave 5 *(blocked on Wave 4 completion)***
 - `02-05` - Final static verification, browser UAT, visual reference review, and README demo notes.
