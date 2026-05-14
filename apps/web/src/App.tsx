@@ -2,6 +2,7 @@ import { AppShell } from "./components/AppShell";
 import { PageScaffold } from "./components/PageScaffold";
 import { SurfaceCard } from "./components/SurfaceCard";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
+import { CreateTripPage } from "./pages/CreateTripPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LoginPage } from "./pages/LoginPage";
 import { RegisterPage } from "./pages/RegisterPage";
@@ -109,6 +110,8 @@ function AppRoutes() {
     >
       {route === "/dashboard" ? (
         <DashboardPage user={user} onNavigate={navigate} />
+      ) : route === "/trips/new" ? (
+        <CreateTripPage onNavigate={navigate} />
       ) : (
         <Phase2Placeholder route={route} />
       )}
