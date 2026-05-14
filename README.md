@@ -29,6 +29,30 @@ npm run dev
 
 The API runs on `http://localhost:4000` and the Vite app runs on `http://localhost:5173`.
 
+## Phase 2 demo flow
+
+Use the seeded demo account:
+
+- Email: `demo@traveloop.local`
+- Password: `traveloop-demo-2026`
+
+Local run order:
+
+```bash
+docker compose up -d db
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
+
+Then open `http://localhost:5173/login` and follow:
+
+```text
+login -> dashboard -> create trip -> my trips
+```
+
+This Phase 2 path covers email/password login, authenticated dashboard data, trip creation, owned trip listing, edit, and delete.
+
 ## Verification
 
 ```bash
