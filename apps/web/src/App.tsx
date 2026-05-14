@@ -3,6 +3,7 @@ import { PageScaffold } from "./components/PageScaffold";
 import { SurfaceCard } from "./components/SurfaceCard";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
 import { LoginPage } from "./pages/LoginPage";
+import { RegisterPage } from "./pages/RegisterPage";
 import { useEffect, useState } from "react";
 import "./styles/phase2.css";
 
@@ -18,16 +19,6 @@ function currentPath() {
 function navigate(path: AppPath) {
   window.history.pushState({}, "", path);
   window.dispatchEvent(new PopStateEvent("popstate"));
-}
-
-function RegisterPage() {
-  return (
-    <main className="auth-placeholder">
-      <h1>Create your Traveloop profile</h1>
-      <p>Registration will collect profile details supported by the Traveloop schema.</p>
-      <a href="/login">Back to login</a>
-    </main>
-  );
 }
 
 function Phase2Placeholder({ route }: { route: AppPath }) {
@@ -96,7 +87,7 @@ function AppRoutes() {
 
   if (!user) {
     if (route === "/register") {
-      return <RegisterPage />;
+      return <RegisterPage onNavigate={navigate} />;
     }
 
     return <LoginPage onNavigate={navigate} />;
