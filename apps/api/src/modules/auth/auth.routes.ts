@@ -116,7 +116,10 @@ authRouter.post("/login",
     const email = body.email.toLowerCase();
     const user = await prisma.user.findUnique({
       where: { email },
-      include: { profile: true }
+      select: {
+        ...safeUserSelect,
+        passwordHash: true
+      }
     });
 
     if (!user || !(await verifyPassword(body.password, user.passwordHash))) {

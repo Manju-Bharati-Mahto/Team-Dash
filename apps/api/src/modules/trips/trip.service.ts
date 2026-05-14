@@ -5,7 +5,6 @@ import type { CreateTripInput, ListTripsQuery, UpdateTripInput } from "./trip.sc
 
 const tripCardSelect = {
   id: true,
-  ownerId: true,
   name: true,
   destinationName: true,
   summary: true,
