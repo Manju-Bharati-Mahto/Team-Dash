@@ -80,6 +80,7 @@ Required visual principles:
 | Olive actions | Dark olive (`#5E6B52`) is reserved for primary action, selected state, focus, and active navigation. |
 | Editorial headings | Page titles and key itinerary titles use Playfair Display-style serif. |
 | Dense calm layouts | Builder and itinerary view show stops, dates, costs, and activities without clutter; use whitespace between repeated units. |
+| Primary builder focal point | The first stop card and its inline activity picker are the primary visual anchor; the summary panel CTA is secondary. |
 | Rounded controls | Inputs, cards, chips, buttons, and activity blocks use rounded corners consistent with Phase 1-2. |
 | Clean line icons | Icons use lucide line style at 20px or 24px; icon-only controls are 44px touch targets with accessible labels. |
 | Color-coded day badges | Builder and itinerary day badges cycle through five muted colors for scanability. |
@@ -187,7 +188,7 @@ Exceptions:
 - 52px search input height on desktop; 44px minimum on mobile.
 - 56px minimum day selector pill height when matching the itinerary visual; 44px minimum on mobile.
 - 16px radius for stop cards, timeline panels, and large search/result panels; existing `--radius-card: 8px` remains default for smaller cards/inputs/chips.
-- 20px internal stop-card padding is allowed where nested activity blocks need breathing room.
+- 24px internal stop-card padding is allowed where nested activity blocks need breathing room.
 - 80px x 80px activity thumbnail minimum in horizontal cards.
 - 120px to 180px stable image heights for city/activity cards.
 
@@ -313,7 +314,7 @@ Accessibility:
 | Builder empty state body | Add your first city stop to start building this trip. |
 | Itinerary view empty state heading | This itinerary is empty |
 | Itinerary view empty state body | Go back to the builder to add stops and activities. |
-| Search empty state heading | No results found |
+| Search empty state heading | No matching cities or activities |
 | Search empty state body | Try adjusting your filters or search terms. |
 | Builder error state | We could not load this itinerary. Check your connection and try again. |
 | Search error state | We could not load results. Adjust your filters or try again. |
