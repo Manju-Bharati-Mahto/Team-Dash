@@ -135,6 +135,20 @@
 - City search
 - Activity search
 
+**Plans:** 4 plans
+
+**Plan Breakdown**:
+
+**Wave 1**
+- [ ] 03-01-PLAN.md — Build basic Itinerary Builder slice and add schema description
+- [ ] 03-02-PLAN.md — City search API and inline builder picker
+
+**Wave 2**
+- [ ] 03-03-PLAN.md — Reorder API, Stop deletion, and Read-only timeline view
+
+**Wave 3**
+- [ ] 03-04-PLAN.md — Activity search API, inline activity assignment, and global search page
+
 ### Phase 4: Trip Budget And Packing Checklist
 
 **Goal:** Add cost intelligence and packing organization so each trip is practical, trackable, and demonstrably dynamic.
