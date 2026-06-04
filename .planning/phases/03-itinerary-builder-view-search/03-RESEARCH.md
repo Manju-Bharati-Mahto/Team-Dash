@@ -521,22 +521,22 @@ function parseRoute(path: string) {
 | A3 | A 24-result limit is adequate for MVP city/activity search. | Common Pitfalls | If seed data grows substantially, pagination may be needed earlier. |
 | A4 | Frontend path parser can handle Phase 3 dynamic routes without adding React Router. | Common Pitfalls | If path complexity grows, manual routing may become brittle. |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Should ITIN-01 stop notes/description trigger a schema migration?**
+1. **Should ITIN-01 stop notes/description trigger a schema migration? (RESOLVED)**
    - What we know: `TripStop` has no `description` or `notes`; `StopActivity` has `notes`; `TripNote` exists but notes/journal is Phase 5. [VERIFIED: prisma/schema.prisma] [VERIFIED: .planning/REQUIREMENTS.md]
    - What's unclear: Whether Phase 3 acceptance requires persisted stop-level notes beyond city/date/order. [VERIFIED: .planning/REQUIREMENTS.md]
-   - Recommendation: In planning, create an explicit task decision. For MVP, either add `TripStop.description String?` with migration or document notes as deferred to Phase 5 and keep Phase 3 focused on visible stops/activities. [ASSUMED]
+   - Resolution: Add `description String?` to the `TripStop` model to fully satisfy ITIN-01 without waiting for Phase 5.
 
-2. **Should city and activity search be one `/search` tabbed page or split routes?**
+2. **Should city and activity search be one `/search` tabbed page or split routes? (RESOLVED)**
    - What we know: The route inventory currently has `/search`, and context allows `/search` or separate city/activity routes. [VERIFIED: apps/web/src/routes/routeInventory.ts] [VERIFIED: .planning/phases/03-itinerary-builder-view-search/03-UI-SPEC.md]
    - What's unclear: Which routing shape will be faster for the planner/executor.
-   - Recommendation: Use one `/search` page with tabs for MVP, plus query params or internal state for city/activity mode; keep API endpoints separate. [ASSUMED]
+   - Resolution: Use one `/search` page with tabs for MVP as it satisfies D-22 natively.
 
-3. **Should planned activity date default from stop arrival date or selected day?**
+3. **Should planned activity date default from stop arrival date or selected day? (RESOLVED)**
    - What we know: `StopActivity.plannedDate` is required and UI spec allows either day selector or time string simplicity. [VERIFIED: prisma/schema.prisma] [VERIFIED: .planning/phases/03-itinerary-builder-view-search/03-CONTEXT.md]
    - What's unclear: Whether builder will expose a dedicated day dropdown per activity.
-   - Recommendation: Default `plannedDate` to stop `arrivalDate`, allow a date input constrained to stop arrival/departure, and keep `startTime` as native `type="time"`. [ASSUMED]
+   - Resolution: Default `plannedDate` to stop `arrivalDate`, keeping entry friction low and time selection as string.
 
 ## Environment Availability
 

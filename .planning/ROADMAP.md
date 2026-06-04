@@ -135,19 +135,24 @@
 - City search
 - Activity search
 
-**Plans:** 4 plans
+**Plans:** 5 plans
 
 **Plan Breakdown**:
 
 **Wave 1**
-- [ ] 03-01-PLAN.md — Build basic Itinerary Builder slice and add schema description
-- [ ] 03-02-PLAN.md — City search API and inline builder picker
+- [ ] 03-01-PLAN.md — Migration-backed builder stop create/edit slice with user-overridable dates and descriptions
 
 **Wave 2**
-- [ ] 03-03-PLAN.md — Reorder API, Stop deletion, and Read-only timeline view
+- [ ] 03-02-PLAN.md — City search API with metadata filters and inline builder add-to-trip picker
 
 **Wave 3**
-- [ ] 03-04-PLAN.md — Activity search API, inline activity assignment, and global search page
+- [ ] 03-03-PLAN.md — Stop reorder/delete plus read-only itinerary timeline with activity-block rendering support
+
+**Wave 4**
+- [ ] 03-04-PLAN.md — Activity search, secure inline assignment/removal, plannedDate validation, and itinerary activity rendering
+
+**Wave 5**
+- [ ] 03-05-PLAN.md — Dedicated global city/activity search page with category, cost, duration, country, and region filters
 
 ### Phase 4: Trip Budget And Packing Checklist
 
@@ -232,7 +237,7 @@
 **Success Criteria**:
 1. Admin-only route is protected and unavailable to normal users.
 2. Dashboard shows aggregate usage metrics such as total users, trips, cities, activities, and engagement.
-3. Admin can view top cities/activities and basic user/trip tables from database-backed aggregate queries.
+3. Admin can view top cities/activities and basic user/trip tables for monitoring.
 4. Optional analytics does not weaken privacy or delay core demo readiness.
 
 **Screens Covered**:
