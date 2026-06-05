@@ -1,7 +1,7 @@
 import type { Prisma } from "@prisma/client";
 import { prisma } from "../../db/prisma.js";
 import { apiError } from "../../shared/apiResponse.js";
-import type { CreateStopInput, ReorderStopInput, UpdateStopInput } from "./itinerary.schemas.js";
+import type { AssignStopActivityInput, CreateStopInput, ReorderStopInput, UpdateStopInput } from "./itinerary.schemas.js";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -86,6 +86,26 @@ const stopSelect = {
   }
 } satisfies Prisma.TripStopSelect;
 
+const stopActivitySelect = {
+  id: true,
+  plannedDate: true,
+  startTime: true,
+  position: true,
+  notes: true,
+  activity: {
+    select: {
+      id: true,
+      cityId: true,
+      name: true,
+      category: true,
+      estimatedCost: true,
+      durationMinutes: true,
+      description: true,
+      imageUrl: true
+    }
+  }
+} satisfies Prisma.StopActivitySelect;
+
 function parseDateOnly(value: string) {
   return new Date(`${value}T00:00:00.000Z`);
 }
@@ -97,6 +117,19 @@ function addDays(date: Date, days: number) {
 function normalizeDescription(value: string | undefined) {
   const trimmed = value?.trim();
   return trimmed ? trimmed : null;
+}
+
+function normalizeTime(value: string | undefined) {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : null;
+}
+
+function assertPlannedDateRange(plannedDate: Date, stop: { arrivalDate: Date; departureDate: Date }) {
+  if (plannedDate.getTime() < stop.arrivalDate.getTime() || plannedDate.getTime() > stop.departureDate.getTime()) {
+    throw apiError("VALIDATION_ERROR", "Planned date must stay within the stop date range.", [
+      { path: "plannedDate", message: "Planned date must stay within the stop date range." }
+    ]);
+  }
 }
 
 function assertDateRange(arrivalDate: Date, departureDate: Date, trip: { startDate: Date; endDate: Date }) {
@@ -281,4 +314,63 @@ export async function deleteStop(ownerId: string, tripId: string, stopId: string
     const stops = await tx.tripStop.findMany({ where: { tripId }, orderBy: { position: "asc" }, select: stopSelect });
     return { ok: true as const, stops };
   });
+}
+
+export async function assignStopActivity(ownerId: string, tripId: string, stopId: string, input: AssignStopActivityInput) {
+  return prisma.$transaction(async (tx) => {
+    const stop = await tx.tripStop.findFirst({
+      where: { id: stopId, tripId, trip: { ownerId } },
+      select: { id: true, cityId: true, arrivalDate: true, departureDate: true }
+    });
+
+    if (!stop) throw apiError("NOT_FOUND", "Stop not found.");
+
+    const activity = await tx.activity.findUnique({
+      where: { id: input.activityId },
+      select: { id: true, cityId: true }
+    });
+
+    if (!activity) {
+      throw apiError("VALIDATION_ERROR", "Choose a valid activity for this stop.", [
+        { path: "activityId", message: "Choose a valid activity for this stop." }
+      ]);
+    }
+
+    if (activity.cityId !== stop.cityId) {
+      throw apiError("VALIDATION_ERROR", "Activity city must match the stop city.", [
+        { path: "activityId", message: "Activity city must match the stop city." }
+      ]);
+    }
+
+    const plannedDate = input.plannedDate ? parseDateOnly(input.plannedDate) : stop.arrivalDate;
+    assertPlannedDateRange(plannedDate, stop);
+
+    const lastAssignment = await tx.stopActivity.findFirst({
+      where: { stopId: stop.id },
+      orderBy: { position: "desc" },
+      select: { position: true }
+    });
+
+    return tx.stopActivity.create({
+      data: {
+        stopId: stop.id,
+        activityId: activity.id,
+        plannedDate,
+        startTime: normalizeTime(input.startTime),
+        position: (lastAssignment?.position ?? 0) + 1
+      },
+      select: stopActivitySelect
+    });
+  });
+}
+
+export async function removeStopActivity(ownerId: string, tripId: string, stopId: string, assignmentId: string) {
+  const assignment = await prisma.stopActivity.findFirst({
+    where: { id: assignmentId, stopId, stop: { tripId, trip: { ownerId } } },
+    select: { id: true }
+  });
+
+  if (!assignment) throw apiError("NOT_FOUND", "Activity assignment not found.");
+  await prisma.stopActivity.delete({ where: { id: assignment.id } });
+  return { ok: true as const };
 }

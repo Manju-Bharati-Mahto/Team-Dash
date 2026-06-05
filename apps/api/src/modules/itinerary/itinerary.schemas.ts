@@ -46,6 +46,13 @@ export const reorderStopSchema = z.object({
   direction: z.enum(["up", "down"])
 });
 
+export const assignStopActivitySchema = z.object({
+  activityId: z.string().trim().min(1).max(120),
+  plannedDate: optionalDateStringSchema,
+  startTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Start time must use HH:mm format").optional().or(z.literal(""))
+});
+
 export type CreateStopInput = z.infer<typeof createStopSchema>;
 export type UpdateStopInput = z.infer<typeof updateStopSchema>;
 export type ReorderStopInput = z.infer<typeof reorderStopSchema>;
+export type AssignStopActivityInput = z.infer<typeof assignStopActivitySchema>;
