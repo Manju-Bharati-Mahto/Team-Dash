@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from "./auth/AuthContext";
 import { CreateTripPage } from "./pages/CreateTripPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LoginPage } from "./pages/LoginPage";
+import { ItineraryBuilderPage } from "./pages/ItineraryBuilderPage";
 import { MyTripsPage } from "./pages/MyTripsPage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { useEffect, useState } from "react";
@@ -17,7 +18,7 @@ function currentPath() {
   return window.location.pathname;
 }
 
-function navigate(path: AppPath) {
+function navigate(path: string) {
   window.history.pushState({}, "", path);
   window.dispatchEvent(new PopStateEvent("popstate"));
 }
@@ -32,7 +33,10 @@ function AppRoutes() {
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
-  const route = [...publicRoutes, ...privateRoutes].includes(path as AppPath)
+  const builderMatch = path.match(/^\/trips\/([^/]+)\/build$/);
+  const route = builderMatch
+    ? path
+    : [...publicRoutes, ...privateRoutes].includes(path as AppPath)
     ? (path as AppPath)
     : user
       ? "/dashboard"
@@ -68,7 +72,9 @@ function AppRoutes() {
         void logout().then(() => navigate("/login"));
       }}
     >
-      {route === "/dashboard" ? (
+      {builderMatch ? (
+        <ItineraryBuilderPage tripId={builderMatch[1]} onNavigate={navigate} />
+      ) : route === "/dashboard" ? (
         <DashboardPage user={user} onNavigate={navigate} />
       ) : route === "/trips/new" ? (
         <CreateTripPage onNavigate={navigate} />

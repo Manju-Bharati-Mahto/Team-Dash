@@ -35,7 +35,7 @@ type TripCard = {
 };
 
 type MyTripsPageProps = {
-  onNavigate: (path: "/trips/new") => void;
+  onNavigate: (path: string) => void;
 };
 
 type EditForm = {
@@ -289,6 +289,10 @@ export function MyTripsPage({ onNavigate }: MyTripsPageProps) {
             <button type="button" onClick={() => openEdit(trip)}>
               <Pencil aria-hidden="true" size={16} />
               Edit
+            </button>
+            <button type="button" onClick={() => onNavigate(`/trips/${trip.id}/build`)}>
+              <Layers3 aria-hidden="true" size={16} />
+              Edit itinerary
             </button>
             <button className="danger-action" type="button" onClick={() => setDeleteTrip(trip)}>
               <Trash2 aria-hidden="true" size={16} />
