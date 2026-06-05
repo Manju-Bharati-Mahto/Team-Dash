@@ -33,10 +33,10 @@
 ### Itinerary And Search
 
 - [ ] **ITIN-01**: User can add itinerary stops with city, date range, order, and notes/description.
-- [ ] **ITIN-02**: User can reorder itinerary stops.
+- [x] **ITIN-02**: User can reorder itinerary stops.
 - [ ] **ITIN-03**: User can assign activities to a stop with planned date/time, cost, duration, and category.
-- [ ] **ITIN-04**: User can view itinerary by day/city with city headers and activity blocks.
-- [ ] **ITIN-05**: User can toggle itinerary view modes such as list/calendar where represented by the supplied UI.
+- [x] **ITIN-04**: User can view itinerary by day/city with city headers and activity blocks.
+- [x] **ITIN-05**: User can toggle itinerary view modes such as list/calendar where represented by the supplied UI.
 - [ ] **SRCH-01**: User can search cities from database-backed city records.
 - [ ] **SRCH-02**: User can filter cities by country/region and view metadata such as cost index and popularity.
 - [ ] **SRCH-03**: User can add a city from search to a trip.
@@ -122,10 +122,10 @@
 | TRIP-04 | Phase 2 | Complete |
 | TRIP-05 | Phase 2 | Complete |
 | ITIN-01 | Phase 3 | Pending |
-| ITIN-02 | Phase 3 | Pending |
+| ITIN-02 | Phase 3 | Complete |
 | ITIN-03 | Phase 3 | Pending |
-| ITIN-04 | Phase 3 | Pending |
-| ITIN-05 | Phase 3 | Pending |
+| ITIN-04 | Phase 3 | Complete |
+| ITIN-05 | Phase 3 | Complete |
 | SRCH-01 | Phase 3 | Pending |
 | SRCH-02 | Phase 3 | Pending |
 | SRCH-03 | Phase 3 | Pending |

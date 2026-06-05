@@ -10,7 +10,7 @@
 |-------|------|------|--------------|--------|
 | 1 | Foundation + database | Establish app skeleton, local relational database, schema, seed data, API conventions, and visual foundations | FOUND-01..FOUND-06 | Complete |
 | 2 | Login, dashboard, create trip, my trips | Deliver authenticated trip ownership and the first usable traveler loop | AUTH-01..AUTH-05, TRIP-01..TRIP-05 | Complete - 5/5 plans verified |
-| 3 | Itinerary builder, itinerary view, city search, activity search | Deliver the core trip-planning workflow with stops, activities, search, and day-wise review | ITIN-01..ITIN-05, SRCH-01..SRCH-06 | Pending |
+| 3 | Itinerary builder, itinerary view, city search, activity search | 3/5 | In Progress|  |
 | 4 | Trip budget and packing checklist | Add cost visibility and packing organization to each trip | BUDG-01..BUDG-04, PACK-01..PACK-05 | Pending |
 | 5 | Shared itinerary, profile/settings, trip notes/journal | Add sharing, account preferences, saved destinations, and trip notes | SHARE-01..SHARE-04, PROF-01..PROF-03, NOTE-01..NOTE-03 | Pending |
 | 6 | Final polish, validation, security, performance, demo readiness | Harden the app for judging and demo confidence | QUAL-01..QUAL-09 | Pending |
@@ -135,18 +135,18 @@
 - City search
 - Activity search
 
-**Plans:** 5 plans
+**Plans:** 3/5 plans executed
 
 **Plan Breakdown**:
 
 **Wave 1**
-- [ ] 03-01-PLAN.md — Migration-backed builder stop create/edit slice with user-overridable dates and descriptions
+- [x] 03-01-PLAN.md — Migration-backed builder stop create/edit slice with user-overridable dates and descriptions
 
 **Wave 2**
-- [ ] 03-02-PLAN.md — City search API with metadata filters and inline builder add-to-trip picker
+- [x] 03-02-PLAN.md — City search API with metadata filters and inline builder add-to-trip picker
 
 **Wave 3**
-- [ ] 03-03-PLAN.md — Stop reorder/delete plus read-only itinerary timeline with activity-block rendering support
+- [x] 03-03-PLAN.md — Stop reorder/delete plus read-only itinerary timeline with activity-block rendering support
 
 **Wave 4**
 - [ ] 03-04-PLAN.md — Activity search, secure inline assignment/removal, plannedDate validation, and itinerary activity rendering
