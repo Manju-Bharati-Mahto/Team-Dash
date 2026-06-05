@@ -1,7 +1,7 @@
 import type { Prisma } from "@prisma/client";
 import { prisma } from "../../db/prisma.js";
 import { apiError } from "../../shared/apiResponse.js";
-import type { CreateStopInput, UpdateStopInput } from "./itinerary.schemas.js";
+import type { CreateStopInput, ReorderStopInput, UpdateStopInput } from "./itinerary.schemas.js";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -63,6 +63,29 @@ const itineraryTripSelect = {
   }
 } satisfies Prisma.TripSelect;
 
+const stopSelect = {
+  id: true,
+  tripId: true,
+  cityId: true,
+  position: true,
+  arrivalDate: true,
+  departureDate: true,
+  lodgingName: true,
+  description: true,
+  city: {
+    select: {
+      id: true,
+      name: true,
+      country: true,
+      region: true,
+      costIndex: true,
+      popularityScore: true,
+      imageUrl: true,
+      imageAlt: true
+    }
+  }
+} satisfies Prisma.TripStopSelect;
+
 function parseDateOnly(value: string) {
   return new Date(`${value}T00:00:00.000Z`);
 }
@@ -107,6 +130,26 @@ async function assertCityExists(cityId: string) {
     throw apiError("VALIDATION_ERROR", "Choose a valid city for this stop.", [
       { path: "cityId", message: "Choose a valid city for this stop." }
     ]);
+  }
+}
+
+async function rewriteStopPositions(
+  tx: Prisma.TransactionClient,
+  stops: Array<{ id: string }>,
+  temporaryOffset = 10000
+) {
+  for (const [index, stop] of stops.entries()) {
+    await tx.tripStop.update({
+      where: { id: stop.id },
+      data: { position: index + 1 + temporaryOffset }
+    });
+  }
+
+  for (const [index, stop] of stops.entries()) {
+    await tx.tripStop.update({
+      where: { id: stop.id },
+      data: { position: index + 1 }
+    });
   }
 }
 
@@ -178,5 +221,64 @@ export async function updateStop(ownerId: string, tripId: string, stopId: string
       ...("description" in input ? { description: normalizeDescription(input.description) } : {})
     },
     include: { city: true }
+  });
+}
+
+export async function reorderStop(ownerId: string, tripId: string, stopId: string, input: ReorderStopInput) {
+  return prisma.$transaction(async (tx) => {
+    const stop = await tx.tripStop.findFirst({
+      where: { id: stopId, tripId, trip: { ownerId } },
+      select: { id: true, position: true }
+    });
+
+    if (!stop) throw apiError("NOT_FOUND", "Stop not found.");
+
+    const stops = await tx.tripStop.findMany({
+      where: { tripId, trip: { ownerId } },
+      orderBy: { position: "asc" },
+      select: { id: true }
+    });
+    const currentIndex = stops.findIndex((candidate) => candidate.id === stop.id);
+    const nextIndex = input.direction === "up" ? currentIndex - 1 : currentIndex + 1;
+
+    if (currentIndex === -1 || nextIndex < 0 || nextIndex >= stops.length) {
+      throw apiError("VALIDATION_ERROR", `Stop cannot be moved ${input.direction}.`, [
+        { path: "direction", message: `Stop cannot be moved ${input.direction}.` }
+      ]);
+    }
+
+    const reordered = [...stops];
+    const [moved] = reordered.splice(currentIndex, 1);
+    reordered.splice(nextIndex, 0, moved);
+    await rewriteStopPositions(tx, reordered);
+
+    const [updatedStop, updatedStops] = await Promise.all([
+      tx.tripStop.findUniqueOrThrow({ where: { id: stop.id }, select: stopSelect }),
+      tx.tripStop.findMany({ where: { tripId }, orderBy: { position: "asc" }, select: stopSelect })
+    ]);
+
+    return { stop: updatedStop, stops: updatedStops };
+  });
+}
+
+export async function deleteStop(ownerId: string, tripId: string, stopId: string) {
+  return prisma.$transaction(async (tx) => {
+    const stop = await tx.tripStop.findFirst({
+      where: { id: stopId, tripId, trip: { ownerId } },
+      select: { id: true }
+    });
+
+    if (!stop) throw apiError("NOT_FOUND", "Stop not found.");
+
+    await tx.tripStop.delete({ where: { id: stop.id } });
+    const remainingStops = await tx.tripStop.findMany({
+      where: { tripId, trip: { ownerId } },
+      orderBy: { position: "asc" },
+      select: { id: true }
+    });
+
+    await rewriteStopPositions(tx, remainingStops);
+    const stops = await tx.tripStop.findMany({ where: { tripId }, orderBy: { position: "asc" }, select: stopSelect });
+    return { ok: true as const, stops };
   });
 }

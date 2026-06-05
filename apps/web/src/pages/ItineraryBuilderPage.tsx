@@ -1,7 +1,8 @@
-import { ArrowRight, CalendarDays, Edit, MapPin, Plus, Save, Search, X } from "lucide-react";
+import { ArrowRight, CalendarDays, MapPin, Plus, Save, Search, X } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { ApiError, apiRequest } from "../api/client";
 import { SurfaceCard } from "../components/SurfaceCard";
+import { StopCard } from "../components/itinerary/StopCard";
 
 type City = {
   id: string;
@@ -40,8 +41,6 @@ type ItineraryBuilderPageProps = {
   tripId: string;
   onNavigate: (path: string) => void;
 };
-
-const dayBadgeClasses = ["day-olive", "day-blue", "day-clay", "day-amber", "day-purple"];
 
 function dateInput(value: string) {
   return value.slice(0, 10);
@@ -95,6 +94,8 @@ export function ItineraryBuilderPage({ onNavigate, tripId }: ItineraryBuilderPag
   const [selectedCity, setSelectedCity] = useState<City | null>(null);
   const [citySearchLoading, setCitySearchLoading] = useState(false);
   const [citySearchError, setCitySearchError] = useState<string | null>(null);
+  const [reorderingStopId, setReorderingStopId] = useState<string | null>(null);
+  const [deletingStopId, setDeletingStopId] = useState<string | null>(null);
 
   async function loadItinerary() {
     setLoading(true);
@@ -199,6 +200,44 @@ export function ItineraryBuilderPage({ onNavigate, tripId }: ItineraryBuilderPag
     }
   }
 
+  async function handleMoveStop(stop: Stop, direction: "up" | "down") {
+    setReorderingStopId(stop.id);
+    setFormError(null);
+    try {
+      const data = await apiRequest<{ stop: Stop; stops: Stop[] }>(`/itinerary/trips/${tripId}/stops/${stop.id}/reorder`, {
+        method: "PATCH",
+        body: { direction }
+      });
+      setTrip((current) => current ? { ...current, stops: data.stops } : current);
+    } catch (moveError) {
+      setFormError(builderErrorMessage(moveError));
+      await loadItinerary();
+    } finally {
+      setReorderingStopId(null);
+    }
+  }
+
+  async function handleDeleteStop(stop: Stop) {
+    const confirmed = window.confirm(`Delete stop: Remove ${stop.city.name} and all its activities from this trip?`);
+    if (!confirmed) return;
+
+    setDeletingStopId(stop.id);
+    setFormError(null);
+    try {
+      const data = await apiRequest<{ ok: true; stops: Stop[] }>(`/itinerary/trips/${tripId}/stops/${stop.id}`, { method: "DELETE" });
+      setTrip((current) => current ? { ...current, stops: data.stops } : current);
+      if (editingStopId === stop.id) {
+        setEditingStopId(null);
+        setEditForm(null);
+      }
+    } catch (deleteError) {
+      setFormError(builderErrorMessage(deleteError));
+      await loadItinerary();
+    } finally {
+      setDeletingStopId(null);
+    }
+  }
+
   if (loading) {
     return <main className="traveler-page itinerary-builder-page"><section className="page-state-grid"><div className="skeleton-card skeleton-wide" /><div className="skeleton-card" /><div className="skeleton-card" /></section></main>;
   }
@@ -224,18 +263,18 @@ export function ItineraryBuilderPage({ onNavigate, tripId }: ItineraryBuilderPag
           ) : sortedStops.map((stop, index) => {
             const editing = editingStopId === stop.id && editForm;
             return (
-              <SurfaceCard className="stop-card" key={stop.id}>
-                <div className="stop-card-header">
-                  <span className={`day-badge ${dayBadgeClasses[index % dayBadgeClasses.length]}`}>{stop.position}</span>
-                  <div>
-                    <p className="section-label">Section {stop.position}</p>
-                    <h2>{stop.city.name}</h2>
-                    <p><MapPin aria-hidden="true" size={16} /> {stop.city.country} · {dateRange(stop.arrivalDate, stop.departureDate)}</p>
-                  </div>
-                  <button type="button" aria-label={`Edit ${stop.city.name} stop`} onClick={() => { setEditingStopId(stop.id); setEditForm(stopToForm(stop)); }}>
-                    <Edit aria-hidden="true" size={16} /> Edit
-                  </button>
-                </div>
+              <StopCard
+                index={index}
+                isDeleting={deletingStopId === stop.id}
+                isFirst={index === 0}
+                isLast={index === sortedStops.length - 1}
+                isReordering={reorderingStopId === stop.id}
+                key={stop.id}
+                onDelete={(selectedStop) => void handleDeleteStop(selectedStop as Stop)}
+                onEdit={(selectedStop) => { setEditingStopId(selectedStop.id); setEditForm(stopToForm(selectedStop as Stop)); }}
+                onMove={(selectedStop, direction) => void handleMoveStop(selectedStop as Stop, direction)}
+                stop={stop}
+              >
                 {editing ? (
                   <form className="stop-form" onSubmit={handleEditStop}>
                     <label>City ID<input value={editForm.cityId} onChange={(event) => setEditForm({ ...editForm, cityId: event.target.value })} /></label>
@@ -247,7 +286,7 @@ export function ItineraryBuilderPage({ onNavigate, tripId }: ItineraryBuilderPag
                 ) : (
                   <p className="stop-description">{stop.description ?? "Add a description to capture plans, arrival notes, or context for this city stop."}</p>
                 )}
-              </SurfaceCard>
+              </StopCard>
             );
           })}
 

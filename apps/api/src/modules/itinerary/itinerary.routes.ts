@@ -3,8 +3,8 @@ import { requireAuth } from "../../middleware/auth.js";
 import { validateBody } from "../../middleware/validate.js";
 import { success } from "../../shared/apiResponse.js";
 import { asyncRoute } from "../../shared/asyncRoute.js";
-import { createStop, getItinerary, updateStop } from "./itinerary.service.js";
-import { createStopSchema, updateStopSchema } from "./itinerary.schemas.js";
+import { createStop, deleteStop, getItinerary, reorderStop, updateStop } from "./itinerary.service.js";
+import { createStopSchema, reorderStopSchema, updateStopSchema } from "./itinerary.schemas.js";
 
 export const itineraryRouter = Router();
 
@@ -39,5 +39,25 @@ itineraryRouter.patch("/trips/:tripId/stops/:stopId",
       req.body
     );
     res.json(success({ stop }));
+  })
+);
+
+itineraryRouter.patch("/trips/:tripId/stops/:stopId/reorder",
+  validateBody(reorderStopSchema),
+  asyncRoute(async (req, res) => {
+    const result = await reorderStop(
+      req.user!.id,
+      routeParam(req.params.tripId),
+      routeParam(req.params.stopId),
+      req.body
+    );
+    res.json(success(result));
+  })
+);
+
+itineraryRouter.delete("/trips/:tripId/stops/:stopId",
+  asyncRoute(async (req, res) => {
+    const result = await deleteStop(req.user!.id, routeParam(req.params.tripId), routeParam(req.params.stopId));
+    res.json(success(result));
   })
 );

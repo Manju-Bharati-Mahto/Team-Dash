@@ -42,5 +42,10 @@ export const updateStopSchema = z
     path: ["departureDate"]
   });
 
+export const reorderStopSchema = z.object({
+  direction: z.enum(["up", "down"])
+});
+
 export type CreateStopInput = z.infer<typeof createStopSchema>;
 export type UpdateStopInput = z.infer<typeof updateStopSchema>;
+export type ReorderStopInput = z.infer<typeof reorderStopSchema>;
