@@ -1393,6 +1393,136 @@
   margin-top: var(--space-md);
 }
 
+.city-picker {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.city-search-field,
+.city-filter-row label {
+  display: grid;
+  gap: var(--space-xs);
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.city-search-field div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  align-items: center;
+  min-height: 52px;
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-page);
+}
+
+.city-search-field input,
+.city-filter-row input {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.city-search-field button {
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+}
+
+.city-filter-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.city-filter-row label {
+  padding: 0 var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-page);
+}
+
+.city-picker-status {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.city-result-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.city-result-card {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: stretch;
+  min-height: 128px;
+  padding: var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-align: left;
+}
+
+.city-result-card.selected {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(94, 107, 82, 0.18);
+}
+
+.city-result-image {
+  display: grid;
+  min-height: 104px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-page);
+  color: var(--color-accent);
+}
+
+.city-result-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.city-result-body {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: center;
+}
+
+.city-result-body strong,
+.selected-city-summary strong {
+  font-size: 20px;
+}
+
+.city-result-body span,
+.selected-city-summary span,
+.selected-city-summary small {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.selected-city-summary {
+  display: grid;
+  gap: var(--space-xs);
+  grid-column: 1 / -1;
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-page);
+}
+
 .stop-form label {
   display: grid;
   gap: var(--space-xs);

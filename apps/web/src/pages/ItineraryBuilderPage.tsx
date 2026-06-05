@@ -1,9 +1,18 @@
-import { ArrowRight, CalendarDays, Edit, MapPin, Plus, Save, X } from "lucide-react";
+import { ArrowRight, CalendarDays, Edit, MapPin, Plus, Save, Search, X } from "lucide-react";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { ApiError, apiRequest } from "../api/client";
 import { SurfaceCard } from "../components/SurfaceCard";
 
-type City = { id: string; name: string; country: string; region: string; imageUrl: string | null; imageAlt: string | null };
+type City = {
+  id: string;
+  name: string;
+  country: string;
+  region: string;
+  costIndex: number;
+  popularityScore: number;
+  imageUrl: string | null;
+  imageAlt: string | null;
+};
 type Stop = {
   id: string;
   cityId: string;
@@ -79,6 +88,13 @@ export function ItineraryBuilderPage({ onNavigate, tripId }: ItineraryBuilderPag
   const [addForm, setAddForm] = useState<StopForm>(emptyStopForm());
   const [editingStopId, setEditingStopId] = useState<string | null>(null);
   const [editForm, setEditForm] = useState<StopForm | null>(null);
+  const [cityQuery, setCityQuery] = useState("");
+  const [cityCountry, setCityCountry] = useState("");
+  const [cityRegion, setCityRegion] = useState("");
+  const [cityResults, setCityResults] = useState<City[]>([]);
+  const [selectedCity, setSelectedCity] = useState<City | null>(null);
+  const [citySearchLoading, setCitySearchLoading] = useState(false);
+  const [citySearchError, setCitySearchError] = useState<string | null>(null);
 
   async function loadItinerary() {
     setLoading(true);
@@ -98,23 +114,58 @@ export function ItineraryBuilderPage({ onNavigate, tripId }: ItineraryBuilderPag
     void loadItinerary();
   }, [tripId]);
 
+  useEffect(() => {
+    let ignore = false;
+    const timeout = window.setTimeout(() => {
+      const params = new URLSearchParams();
+      if (cityQuery.trim()) params.set("q", cityQuery.trim());
+      if (cityCountry.trim()) params.set("country", cityCountry.trim());
+      if (cityRegion.trim()) params.set("region", cityRegion.trim());
+      params.set("limit", "12");
+
+      setCitySearchLoading(true);
+      setCitySearchError(null);
+      apiRequest<{ cities: City[] }>(`/destinations?${params.toString()}`, { method: "GET" })
+        .then((data) => {
+          if (!ignore) setCityResults(data.cities);
+        })
+        .catch((searchError) => {
+          if (!ignore) setCitySearchError(builderErrorMessage(searchError));
+        })
+        .finally(() => {
+          if (!ignore) setCitySearchLoading(false);
+        });
+    }, 300);
+
+    return () => {
+      ignore = true;
+      window.clearTimeout(timeout);
+    };
+  }, [cityQuery, cityCountry, cityRegion]);
+
   const sortedStops = useMemo(() => [...(trip?.stops ?? [])].sort((a, b) => a.position - b.position), [trip]);
 
   async function handleAddStop(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!selectedCity) {
+      setFormError("Choose a city from search before adding a stop.");
+      return;
+    }
     setSaving(true);
     setFormError(null);
     try {
+      const cityId = selectedCity.id;
       await apiRequest<{ stop: Stop }>(`/itinerary/trips/${tripId}/stops`, {
-        method: "POST",
         body: {
-          cityId: addForm.cityId.trim(),
+          cityId,
           arrivalDate: addForm.arrivalDate || undefined,
           departureDate: addForm.departureDate || undefined,
           description: addForm.description
-        }
+        },
+        method: "POST"
       });
       setAddForm(emptyStopForm(trip));
+      setSelectedCity(null);
       await loadItinerary();
     } catch (saveError) {
       setFormError(builderErrorMessage(saveError));
@@ -202,9 +253,47 @@ export function ItineraryBuilderPage({ onNavigate, tripId }: ItineraryBuilderPag
 
           <SurfaceCard className="add-stop-panel">
             <h2>Add city stop</h2>
-            <p>City search arrives in the next plan; use a visible cityId for this foundation slice.</p>
+            <p>Search seeded cities, compare cost and popularity, then add the selected city to this trip.</p>
+            <div className="city-picker" aria-label="City search">
+              <label className="city-search-field">
+                <span>Search cities or countries</span>
+                <div>
+                  <Search aria-hidden="true" size={18} />
+                  <input value={cityQuery} onChange={(event) => setCityQuery(event.target.value)} placeholder="Search cities or countries..." />
+                  {cityQuery ? <button type="button" onClick={() => setCityQuery("")} aria-label="Clear city search"><X aria-hidden="true" size={16} /></button> : null}
+                </div>
+              </label>
+              <div className="city-filter-row">
+                <label>Country<input value={cityCountry} onChange={(event) => setCityCountry(event.target.value)} placeholder="Portugal" /></label>
+                <label>Region<input value={cityRegion} onChange={(event) => setCityRegion(event.target.value)} placeholder="Lisbon" /></label>
+              </div>
+              {citySearchError ? <p className="form-error" role="alert">{citySearchError}</p> : null}
+              {citySearchLoading ? <p className="city-picker-status">Loading city matches...</p> : null}
+              {!citySearchLoading && cityResults.length === 0 ? <p className="city-picker-status">No matching cities. Try adjusting your filters or search terms.</p> : null}
+              <div className="city-result-grid">
+                {cityResults.map((city) => (
+                  <button
+                    className={`city-result-card${selectedCity?.id === city.id ? " selected" : ""}`}
+                    key={city.id}
+                    type="button"
+                    onClick={() => { setSelectedCity(city); setAddForm((current) => ({ ...current, cityId: city.id })); }}
+                  >
+                    <span className="city-result-image" aria-hidden="true">{city.imageUrl ? <img src={city.imageUrl} alt="" /> : <MapPin size={22} />}</span>
+                    <span className="city-result-body">
+                      <strong>{city.name}</strong>
+                      <span>{city.country} · {city.region}</span>
+                      <span>Cost index {city.costIndex} · Popularity {city.popularityScore}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
             <form className="stop-form" onSubmit={handleAddStop}>
-              <label>City ID<input required placeholder="city-reykjavik" value={addForm.cityId} onChange={(event) => setAddForm({ ...addForm, cityId: event.target.value })} /></label>
+              <div className="selected-city-summary">
+                <span>Selected city</span>
+                <strong>{selectedCity ? `${selectedCity.name}, ${selectedCity.country}` : "Choose a city from search"}</strong>
+                {selectedCity ? <small>Cost index {selectedCity.costIndex} · Popularity {selectedCity.popularityScore}</small> : null}
+              </div>
               <label>Arrival date<input type="date" value={addForm.arrivalDate} onChange={(event) => setAddForm({ ...addForm, arrivalDate: event.target.value })} /></label>
               <label>Departure date<input type="date" value={addForm.departureDate} onChange={(event) => setAddForm({ ...addForm, departureDate: event.target.value })} /></label>
               <label className="full-width">Description<textarea value={addForm.description} onChange={(event) => setAddForm({ ...addForm, description: event.target.value })} /></label>
