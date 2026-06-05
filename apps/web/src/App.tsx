@@ -4,6 +4,7 @@ import { CreateTripPage } from "./pages/CreateTripPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LoginPage } from "./pages/LoginPage";
 import { ItineraryBuilderPage } from "./pages/ItineraryBuilderPage";
+import { ItineraryViewPage } from "./pages/ItineraryViewPage";
 import { MyTripsPage } from "./pages/MyTripsPage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { useEffect, useState } from "react";
@@ -34,7 +35,8 @@ function AppRoutes() {
   }, []);
 
   const builderMatch = path.match(/^\/trips\/([^/]+)\/build$/);
-  const route = builderMatch
+  const itineraryMatch = path.match(/^\/trips\/([^/]+)\/itinerary$/);
+  const route = builderMatch || itineraryMatch
     ? path
     : [...publicRoutes, ...privateRoutes].includes(path as AppPath)
     ? (path as AppPath)
@@ -74,6 +76,8 @@ function AppRoutes() {
     >
       {builderMatch ? (
         <ItineraryBuilderPage tripId={builderMatch[1]} onNavigate={navigate} />
+      ) : itineraryMatch ? (
+        <ItineraryViewPage tripId={itineraryMatch[1]} onNavigate={navigate} />
       ) : route === "/dashboard" ? (
         <DashboardPage user={user} onNavigate={navigate} />
       ) : route === "/trips/new" ? (
