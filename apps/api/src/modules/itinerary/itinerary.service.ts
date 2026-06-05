@@ -1,0 +1,182 @@
+import type { Prisma } from "@prisma/client";
+import { prisma } from "../../db/prisma.js";
+import { apiError } from "../../shared/apiResponse.js";
+import type { CreateStopInput, UpdateStopInput } from "./itinerary.schemas.js";
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+const itineraryTripSelect = {
+  id: true,
+  name: true,
+  destinationName: true,
+  summary: true,
+  status: true,
+  startDate: true,
+  endDate: true,
+  budgetAmount: true,
+  coverImage: true,
+  stops: {
+    orderBy: { position: "asc" },
+    select: {
+      id: true,
+      tripId: true,
+      cityId: true,
+      position: true,
+      arrivalDate: true,
+      departureDate: true,
+      lodgingName: true,
+      description: true,
+      city: {
+        select: {
+          id: true,
+          name: true,
+          country: true,
+          region: true,
+          costIndex: true,
+          popularityScore: true,
+          imageUrl: true,
+          imageAlt: true
+        }
+      },
+      stopActivities: {
+        orderBy: [{ plannedDate: "asc" }, { position: "asc" }],
+        select: {
+          id: true,
+          plannedDate: true,
+          startTime: true,
+          position: true,
+          notes: true,
+          activity: {
+            select: {
+              id: true,
+              name: true,
+              category: true,
+              estimatedCost: true,
+              durationMinutes: true,
+              description: true,
+              imageUrl: true
+            }
+          }
+        }
+      }
+    }
+  }
+} satisfies Prisma.TripSelect;
+
+function parseDateOnly(value: string) {
+  return new Date(`${value}T00:00:00.000Z`);
+}
+
+function addDays(date: Date, days: number) {
+  return new Date(date.getTime() + days * DAY_MS);
+}
+
+function normalizeDescription(value: string | undefined) {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : null;
+}
+
+function assertDateRange(arrivalDate: Date, departureDate: Date, trip: { startDate: Date; endDate: Date }) {
+  if (departureDate.getTime() < arrivalDate.getTime()) {
+    throw apiError("VALIDATION_ERROR", "Departure date must be on or after arrival date.", [
+      { path: "departureDate", message: "Departure date must be on or after arrival date." }
+    ]);
+  }
+
+  if (arrivalDate.getTime() < trip.startDate.getTime() || departureDate.getTime() > trip.endDate.getTime()) {
+    throw apiError("VALIDATION_ERROR", "Stop dates must stay within the trip date range.", [
+      { path: "arrivalDate", message: "Arrival date must be on or after trip start date." },
+      { path: "departureDate", message: "Departure date must be on or before trip end date." }
+    ]);
+  }
+}
+
+async function getOwnedTripBase(ownerId: string, tripId: string) {
+  const trip = await prisma.trip.findFirst({
+    where: { id: tripId, ownerId },
+    select: { id: true, startDate: true, endDate: true }
+  });
+
+  if (!trip) throw apiError("NOT_FOUND", "Trip not found.");
+  return trip;
+}
+
+async function assertCityExists(cityId: string) {
+  const city = await prisma.city.findUnique({ where: { id: cityId }, select: { id: true } });
+  if (!city) {
+    throw apiError("VALIDATION_ERROR", "Choose a valid city for this stop.", [
+      { path: "cityId", message: "Choose a valid city for this stop." }
+    ]);
+  }
+}
+
+export async function getItinerary(ownerId: string, tripId: string) {
+  const trip = await prisma.trip.findFirst({
+    where: { id: tripId, ownerId },
+    select: itineraryTripSelect
+  });
+
+  if (!trip) throw apiError("NOT_FOUND", "Trip not found.");
+  return { trip };
+}
+
+export async function createStop(ownerId: string, tripId: string, input: CreateStopInput) {
+  const [trip, previousStops] = await Promise.all([
+    getOwnedTripBase(ownerId, tripId),
+    prisma.tripStop.findMany({ where: { tripId }, orderBy: { position: "asc" }, select: { departureDate: true, position: true } })
+  ]);
+
+  await assertCityExists(input.cityId);
+
+  const previousStop = previousStops.at(-1);
+  const defaultArrivalDate = previousStop ? addDays(previousStop.departureDate, 1) : trip.startDate;
+  const arrivalDate = input.arrivalDate ? parseDateOnly(input.arrivalDate) : defaultArrivalDate;
+  const departureDate = input.departureDate ? parseDateOnly(input.departureDate) : addDays(arrivalDate, 2);
+  assertDateRange(arrivalDate, departureDate, trip);
+
+  const nextPosition = input.position ?? previousStops.length + 1;
+  if (nextPosition !== previousStops.length + 1) {
+    throw apiError("VALIDATION_ERROR", "New stops can only be appended in this builder step.", [
+      { path: "position", message: "New stops can only be appended in this builder step." }
+    ]);
+  }
+
+  const stop = await prisma.tripStop.create({
+    data: {
+      tripId,
+      cityId: input.cityId,
+      position: nextPosition,
+      arrivalDate,
+      departureDate,
+      description: normalizeDescription(input.description)
+    },
+    include: { city: true }
+  });
+
+  return stop;
+}
+
+export async function updateStop(ownerId: string, tripId: string, stopId: string, input: UpdateStopInput) {
+  const stop = await prisma.tripStop.findFirst({
+    where: { id: stopId, tripId, trip: { ownerId } },
+    select: { id: true, arrivalDate: true, departureDate: true, cityId: true, trip: { select: { startDate: true, endDate: true } } }
+  });
+
+  if (!stop) throw apiError("NOT_FOUND", "Stop not found.");
+  if (input.cityId) await assertCityExists(input.cityId);
+
+  const arrivalDate = input.arrivalDate ? parseDateOnly(input.arrivalDate) : stop.arrivalDate;
+  const departureDate = input.departureDate ? parseDateOnly(input.departureDate) : stop.departureDate;
+  assertDateRange(arrivalDate, departureDate, stop.trip);
+
+  return prisma.tripStop.update({
+    where: { id: stop.id },
+    data: {
+      ...(input.cityId ? { cityId: input.cityId } : {}),
+      ...(input.arrivalDate ? { arrivalDate } : {}),
+      ...(input.departureDate ? { departureDate } : {}),
+      ...("description" in input ? { description: normalizeDescription(input.description) } : {})
+    },
+    include: { city: true }
+  });
+}
