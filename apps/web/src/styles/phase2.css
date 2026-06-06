@@ -1889,6 +1889,200 @@
   background: var(--color-surface);
 }
 
+.search-page {
+  gap: var(--space-lg);
+}
+
+.search-hero,
+.search-control-panel,
+.search-city-card,
+.search-activity-card {
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--color-surface);
+}
+
+.search-hero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+  padding: var(--space-2xl);
+  background:
+    linear-gradient(90deg, rgba(245, 241, 234, 0.94), rgba(245, 241, 234, 0.68)),
+    url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80");
+  background-position: center;
+  background-size: cover;
+}
+
+.search-hero h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 48px;
+  font-weight: 500;
+}
+
+.search-hero p,
+.search-city-card p,
+.search-activity-card p,
+.search-context-note {
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.search-back,
+.search-tabs button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.search-control-panel {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+}
+
+.search-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.search-tabs button {
+  border-color: var(--color-border);
+  color: var(--color-ink);
+  background: var(--color-surface);
+}
+
+.search-tabs button.active {
+  border-color: var(--color-accent);
+  color: var(--color-surface);
+  background: var(--color-accent);
+}
+
+.global-search-field,
+.search-filter-grid label {
+  display: grid;
+  gap: var(--space-xs);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.global-search-field div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  align-items: center;
+  min-height: 52px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0 var(--space-md);
+  background: var(--color-page);
+}
+
+.global-search-field input,
+.search-filter-grid input,
+.search-filter-grid select {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+}
+
+.global-search-field button {
+  min-height: 36px;
+  border: 0;
+  padding: 0;
+  color: var(--color-muted);
+  background: transparent;
+}
+
+.search-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.activity-filters {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.search-filter-grid label {
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--color-page);
+}
+
+.search-result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.search-city-card {
+  overflow: hidden;
+}
+
+.search-card-image {
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-page);
+  color: var(--color-accent);
+}
+
+.search-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.search-city-card > div:last-child,
+.search-activity-card {
+  padding: var(--space-lg);
+}
+
+.search-city-card h2,
+.search-activity-card h2 {
+  margin: 0 0 var(--space-xs);
+  font-size: 22px;
+}
+
+.search-metadata-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.search-metadata-row span,
+.search-context-note {
+  border-radius: 999px;
+  padding: var(--space-xs) var(--space-sm);
+  background: rgba(168, 179, 142, 0.18);
+  font-size: 14px;
+}
+
+.search-context-note {
+  display: inline-block;
+  margin: var(--space-md) 0 0;
+}
+
+.search-activity-list {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.search-activity-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: center;
+}
+
 .activity-time-pill {
   display: grid;
   min-height: 44px;
@@ -1960,6 +2154,8 @@
 @media (max-width: 980px) {
   .builder-grid,
   .itinerary-hero,
+  .search-hero,
+  .search-activity-card,
   .activity-block,
   .inline-picker-controls,
   .inline-activity-result,
@@ -1974,6 +2170,7 @@
 
 @media (max-width: 980px) {
   .traveler-toolbar,
+  .search-result-grid,
   .create-form-grid,
   .create-form-footer,
   .budget-strip,
@@ -2095,6 +2292,9 @@
   }
 
   .traveler-toolbar,
+  .search-filter-grid,
+  .activity-filters,
+  .search-result-grid,
   .itinerary-city-header,
   .destination-card-grid,
   .create-form-grid,

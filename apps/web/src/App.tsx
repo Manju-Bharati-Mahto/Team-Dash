@@ -7,11 +7,12 @@ import { ItineraryBuilderPage } from "./pages/ItineraryBuilderPage";
 import { ItineraryViewPage } from "./pages/ItineraryViewPage";
 import { MyTripsPage } from "./pages/MyTripsPage";
 import { RegisterPage } from "./pages/RegisterPage";
+import { SearchPage } from "./pages/SearchPage";
 import { useEffect, useState } from "react";
 import "./styles/phase2.css";
 
 const publicRoutes = ["/login", "/register"] as const;
-const privateRoutes = ["/dashboard", "/trips/new", "/trips"] as const;
+const privateRoutes = ["/dashboard", "/trips/new", "/trips", "/search"] as const;
 
 type AppPath = (typeof publicRoutes)[number] | (typeof privateRoutes)[number];
 
@@ -84,6 +85,8 @@ function AppRoutes() {
         <CreateTripPage onNavigate={navigate} />
       ) : route === "/trips" ? (
         <MyTripsPage onNavigate={navigate} />
+      ) : route === "/search" ? (
+        <SearchPage onNavigate={navigate} />
       ) : null}
     </AppShell>
   );

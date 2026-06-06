@@ -11,8 +11,10 @@ type AppShellProps = {
 };
 
 export function AppShell({ activePath, children, onLogout, user }: AppShellProps) {
-  const navRoutes = traveloopRoutes.filter((route) => route.phase === 2 && ["/dashboard", "/trips"].includes(route.path));
-  const activeNavPath = activePath.startsWith("/trips") ? "/trips" : "/dashboard";
+  const hrefSearch = "/search";
+  const searchPath = hrefSearch;
+  const navRoutes = traveloopRoutes.filter((route) => ["/dashboard", "/trips", searchPath].includes(route.path));
+  const activeNavPath = activePath === searchPath ? searchPath : activePath.startsWith("/trips") ? "/trips" : "/dashboard";
 
   return (
     <div className="app-shell">
