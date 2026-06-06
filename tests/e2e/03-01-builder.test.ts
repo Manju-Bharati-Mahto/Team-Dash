@@ -112,6 +112,18 @@ async function main() {
     assert.equal(invalidDates.response.status, 400);
     assert.equal(invalidDates.payload.error?.code, "VALIDATION_ERROR");
 
+    const impossibleDates = await expectApiError(`/api/itinerary/trips/${trip.id}/stops`, {
+      method: "POST",
+      body: JSON.stringify({
+        cityId: updateCityId,
+        arrivalDate: "2026-04-31",
+        departureDate: "2026-05-01",
+        description: "This should reject impossible calendar dates."
+      })
+    }, cookie);
+    assert.equal(impossibleDates.response.status, 400);
+    assert.equal(impossibleDates.payload.error?.code, "VALIDATION_ERROR");
+
     const updatedDates = { arrivalDate: "2026-04-16", departureDate: "2026-04-18" };
     const { payload: updatePayload } = await request<{ stop: Stop }>(
       `/api/itinerary/trips/${trip.id}/stops/${createPayload.stop.id}`,

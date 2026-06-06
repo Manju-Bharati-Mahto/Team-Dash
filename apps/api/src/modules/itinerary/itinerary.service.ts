@@ -106,8 +106,22 @@ const stopActivitySelect = {
   }
 } satisfies Prisma.StopActivitySelect;
 
+const stopWithActivitiesSelect = {
+  ...stopSelect,
+  stopActivities: {
+    orderBy: [{ plannedDate: "asc" }, { position: "asc" }],
+    select: stopActivitySelect
+  }
+} satisfies Prisma.TripStopSelect;
+
 function parseDateOnly(value: string) {
-  return new Date(`${value}T00:00:00.000Z`);
+  const date = new Date(`${value}T00:00:00.000Z`);
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
+    throw apiError("VALIDATION_ERROR", "Date must be a valid calendar date.", [
+      { path: "date", message: "Date must be a valid calendar date." }
+    ]);
+  }
+  return date;
 }
 
 function addDays(date: Date, days: number) {
@@ -197,10 +211,12 @@ export async function getItinerary(ownerId: string, tripId: string) {
 }
 
 export async function createStop(ownerId: string, tripId: string, input: CreateStopInput) {
-  const [trip, previousStops] = await Promise.all([
-    getOwnedTripBase(ownerId, tripId),
-    prisma.tripStop.findMany({ where: { tripId }, orderBy: { position: "asc" }, select: { departureDate: true, position: true } })
-  ]);
+  const trip = await getOwnedTripBase(ownerId, tripId);
+  const previousStops = await prisma.tripStop.findMany({
+    where: { tripId: trip.id, trip: { ownerId } },
+    orderBy: { position: "asc" },
+    select: { departureDate: true, position: true }
+  });
 
   await assertCityExists(input.cityId);
 
@@ -240,6 +256,14 @@ export async function updateStop(ownerId: string, tripId: string, stopId: string
 
   if (!stop) throw apiError("NOT_FOUND", "Stop not found.");
   if (input.cityId) await assertCityExists(input.cityId);
+  if (input.cityId && input.cityId !== stop.cityId) {
+    const assignmentCount = await prisma.stopActivity.count({ where: { stopId: stop.id } });
+    if (assignmentCount > 0) {
+      throw apiError("VALIDATION_ERROR", "Remove assigned activities before changing this stop city.", [
+        { path: "cityId", message: "Remove assigned activities before changing this stop city." }
+      ]);
+    }
+  }
 
   const arrivalDate = input.arrivalDate ? parseDateOnly(input.arrivalDate) : stop.arrivalDate;
   const departureDate = input.departureDate ? parseDateOnly(input.departureDate) : stop.departureDate;
@@ -286,8 +310,8 @@ export async function reorderStop(ownerId: string, tripId: string, stopId: strin
     await rewriteStopPositions(tx, reordered);
 
     const [updatedStop, updatedStops] = await Promise.all([
-      tx.tripStop.findUniqueOrThrow({ where: { id: stop.id }, select: stopSelect }),
-      tx.tripStop.findMany({ where: { tripId }, orderBy: { position: "asc" }, select: stopSelect })
+      tx.tripStop.findUniqueOrThrow({ where: { id: stop.id }, select: stopWithActivitiesSelect }),
+      tx.tripStop.findMany({ where: { tripId, trip: { ownerId } }, orderBy: { position: "asc" }, select: stopWithActivitiesSelect })
     ]);
 
     return { stop: updatedStop, stops: updatedStops };
@@ -311,7 +335,7 @@ export async function deleteStop(ownerId: string, tripId: string, stopId: string
     });
 
     await rewriteStopPositions(tx, remainingStops);
-    const stops = await tx.tripStop.findMany({ where: { tripId }, orderBy: { position: "asc" }, select: stopSelect });
+    const stops = await tx.tripStop.findMany({ where: { tripId, trip: { ownerId } }, orderBy: { position: "asc" }, select: stopWithActivitiesSelect });
     return { ok: true as const, stops };
   });
 }

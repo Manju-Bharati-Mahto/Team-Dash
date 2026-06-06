@@ -141,6 +141,12 @@ async function main() {
       body: JSON.stringify({ activityId: activity.id, plannedDate: "2026-04-01", startTime: "09:00" })
     }, cookie, /date range|planned date/i);
 
+    const replacementCityId = stop.cityId === "city-singapore" ? "city-lisbon" : "city-singapore";
+    await expectRejected(`/api/itinerary/trips/${trip.id}/stops/${stop.id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ cityId: replacementCityId })
+    }, cookie, /assigned activities|changing this stop city/i);
+
     await request<{ ok: true }>(`/api/itinerary/trips/${trip.id}/stops/${stop.id}/activities/${created.assignment.id}`, { method: "DELETE" }, cookie);
     const { payload: afterDelete } = await request<Itinerary>(`/api/itinerary/trips/${trip.id}`, { method: "GET" }, cookie);
     const afterDeleteStop = afterDelete.trip.stops.find((candidate) => candidate.id === stop.id);

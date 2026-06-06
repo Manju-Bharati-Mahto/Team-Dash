@@ -1,6 +1,14 @@
 import { z } from "zod";
 
-export const dateStringSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Date must use YYYY-MM-DD format");
+function isStrictDateOnly(value: string) {
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+export const dateStringSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must use YYYY-MM-DD format")
+  .refine(isStrictDateOnly, "Date must be a valid calendar date");
 
 const optionalDateStringSchema = dateStringSchema.optional();
 const descriptionSchema = z.string().trim().max(700).optional().or(z.literal(""));

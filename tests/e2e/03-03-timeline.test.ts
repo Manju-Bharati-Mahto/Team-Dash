@@ -131,19 +131,21 @@ async function main() {
     assertStopActivitiesShape(initialAggregate.trip.stops);
 
     const stopToMove = initialAggregate.trip.stops[1];
-    await request<{ stop: Stop; stops: Stop[] }>(`/api/itinerary/trips/${trip.id}/stops/${stopToMove.id}/reorder`, {
+    const { payload: moveUpPayload } = await request<{ stop: Stop; stops: Stop[] }>(`/api/itinerary/trips/${trip.id}/stops/${stopToMove.id}/reorder`, {
       method: "PATCH",
       body: JSON.stringify({ direction: "up" })
     }, cookie);
+    assertStopActivitiesShape(moveUpPayload.stops);
 
     const { payload: afterMoveUp } = await request<Itinerary>(`/api/itinerary/trips/${trip.id}`, { method: "GET" }, cookie);
     assertContiguousPositions(afterMoveUp.trip.stops);
     assert.equal(afterMoveUp.trip.stops[0].id, stopToMove.id, "PATCH reorder up should persist the moved stop before its neighbor");
 
-    await request<{ stop: Stop; stops: Stop[] }>(`/api/itinerary/trips/${trip.id}/stops/${stopToMove.id}/reorder`, {
+    const { payload: moveDownPayload } = await request<{ stop: Stop; stops: Stop[] }>(`/api/itinerary/trips/${trip.id}/stops/${stopToMove.id}/reorder`, {
       method: "PATCH",
       body: JSON.stringify({ direction: "down" })
     }, cookie);
+    assertStopActivitiesShape(moveDownPayload.stops);
 
     const { payload: afterMoveDown } = await request<Itinerary>(`/api/itinerary/trips/${trip.id}`, { method: "GET" }, cookie);
     assertContiguousPositions(afterMoveDown.trip.stops);
@@ -159,7 +161,8 @@ async function main() {
       })
     }, cookie);
 
-    await request<{ ok: true; stops: Stop[] }>(`/api/itinerary/trips/${trip.id}/stops/${deleteCreated.stop.id}`, { method: "DELETE" }, cookie);
+    const { payload: deletePayload } = await request<{ ok: true; stops: Stop[] }>(`/api/itinerary/trips/${trip.id}/stops/${deleteCreated.stop.id}`, { method: "DELETE" }, cookie);
+    assertStopActivitiesShape(deletePayload.stops);
 
     const { payload: afterDelete } = await request<Itinerary>(`/api/itinerary/trips/${trip.id}`, { method: "GET" }, cookie);
     assert.ok(!afterDelete.trip.stops.some((stop) => stop.id === deleteCreated.stop.id), "DELETE should remove the selected stop");
