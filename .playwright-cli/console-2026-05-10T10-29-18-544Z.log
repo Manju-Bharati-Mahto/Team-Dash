@@ -1,0 +1,4 @@
+[     184ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://127.0.0.1:5173/node_modules/.vite/deps/react-dom_client.js?v=e496b661:21548
+[     295ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:5173/favicon.ico:0
+[   28439ms] [ERROR] Access to fetch at 'http://localhost:4000/api/foundation-probes' from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: The 'Access-Control-Allow-Origin' header has a value 'http://localhost:5173' that is not equal to the supplied origin. Have the server send the header with a valid value. @ http://127.0.0.1:5173/:0
+[   28440ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:4000/api/foundation-probes:0

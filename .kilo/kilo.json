@@ -1,0 +1,11 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "permission": {
+    "read": {
+      "/home/opsa/Work/Team-Dash/.kilo/get-shit-done/*": "allow"
+    },
+    "external_directory": {
+      "/home/opsa/Work/Team-Dash/.kilo/get-shit-done/*": "allow"
+    }
+  }
+}

@@ -1,0 +1,123 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - link "Traveloop dashboard" [ref=e5] [cursor=pointer]:
+      - /url: /dashboard
+      - img [ref=e6]
+      - generic [ref=e9]: Traveloop
+    - navigation "Traveloop routes" [ref=e10]:
+      - link "Login / signup" [ref=e11] [cursor=pointer]:
+        - /url: /login
+      - link "Registration" [ref=e12] [cursor=pointer]:
+        - /url: /register
+      - link "Dashboard" [ref=e13] [cursor=pointer]:
+        - /url: /dashboard
+      - link "Create trip" [ref=e14] [cursor=pointer]:
+        - /url: /trips/new
+      - link "My trips" [ref=e15] [cursor=pointer]:
+        - /url: /trips
+      - link "Itinerary builder" [ref=e16] [cursor=pointer]:
+        - /url: /trips/:tripId/build
+    - generic [ref=e17]:
+      - button "Notifications" [ref=e18] [cursor=pointer]:
+        - img [ref=e19]
+      - button "Profile" [ref=e22] [cursor=pointer]:
+        - img [ref=e23]
+  - main [ref=e27]:
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - paragraph [ref=e30]: Traveloop foundation
+        - heading "Database-backed trip planning starts here." [level=1] [ref=e31]
+        - paragraph [ref=e32]: A constrained shell for the supplied Traveloop screens, wired to the API probe and ready for later traveler workflows.
+      - button "Plan a trip" [ref=e34] [cursor=pointer]
+    - generic [ref=e35]:
+      - generic [ref=e36]:
+        - generic [ref=e37]: Foundation probe label
+        - generic [ref=e38]:
+          - textbox "Foundation probe label" [ref=e39]: Traveloop foundation
+          - button "Save foundation probe" [ref=e40] [cursor=pointer]
+      - generic "Approved Traveloop route inventory" [ref=e41]:
+        - generic [ref=e42]:
+          - generic [ref=e43]:
+            - paragraph [ref=e44]: Phase 2
+            - heading "Login / signup" [level=2] [ref=e45]
+          - paragraph [ref=e46]: /login
+          - generic [ref=e47]: 01-login-signup.png
+        - generic [ref=e48]:
+          - generic [ref=e49]:
+            - paragraph [ref=e50]: Phase 2
+            - heading "Registration" [level=2] [ref=e51]
+          - paragraph [ref=e52]: /register
+          - generic [ref=e53]: 02-registration.png
+        - generic [ref=e54]:
+          - generic [ref=e55]:
+            - paragraph [ref=e56]: Phase 2
+            - heading "Dashboard" [level=2] [ref=e57]
+          - paragraph [ref=e58]: /dashboard
+          - generic [ref=e59]: 03-Main-Landing-Page.png
+        - generic [ref=e60]:
+          - generic [ref=e61]:
+            - paragraph [ref=e62]: Phase 2
+            - heading "Create trip" [level=2] [ref=e63]
+          - paragraph [ref=e64]: /trips/new
+          - generic [ref=e65]: 04-Create-a-new-Trip.png
+        - generic [ref=e66]:
+          - generic [ref=e67]:
+            - paragraph [ref=e68]: Phase 2
+            - heading "My trips" [level=2] [ref=e69]
+          - paragraph [ref=e70]: /trips
+          - generic [ref=e71]: 06-User-Trip-Listing.png
+        - generic [ref=e72]:
+          - generic [ref=e73]:
+            - paragraph [ref=e74]: Phase 3
+            - heading "Itinerary builder" [level=2] [ref=e75]
+          - paragraph [ref=e76]: /trips/:tripId/build
+          - generic [ref=e77]: 05-Build-Itenary-Screen.png
+        - generic [ref=e78]:
+          - generic [ref=e79]:
+            - paragraph [ref=e80]: Phase 3
+            - heading "Itinerary view" [level=2] [ref=e81]
+          - paragraph [ref=e82]: /trips/:tripId/itinerary
+          - generic [ref=e83]: 09-Itenary View Screenn with budget section.png
+        - generic [ref=e84]:
+          - generic [ref=e85]:
+            - paragraph [ref=e86]: Phase 3
+            - heading "City and activity search" [level=2] [ref=e87]
+          - paragraph [ref=e88]: /search
+          - generic [ref=e89]: 08-Activity-Search-Pages-City-Search-Page.png
+        - generic [ref=e90]:
+          - generic [ref=e91]:
+            - paragraph [ref=e92]: Phase 5
+            - heading "Shared itinerary" [level=2] [ref=e93]
+          - paragraph [ref=e94]: /share/:token
+          - generic [ref=e95]: 10-Community tab Screen.png
+        - generic [ref=e96]:
+          - generic [ref=e97]:
+            - paragraph [ref=e98]: Phase 4
+            - heading "Packing checklist" [level=2] [ref=e99]
+          - paragraph [ref=e100]: /trips/:tripId/packing
+          - generic [ref=e101]: 11-Packing Checklist.png
+        - generic [ref=e102]:
+          - generic [ref=e103]:
+            - paragraph [ref=e104]: Phase 4
+            - heading "Expense and budget detail" [level=2] [ref=e105]
+          - paragraph [ref=e106]: /trips/:tripId/budget
+          - generic [ref=e107]: 13-Expense Invoice-billing screen.png
+        - generic [ref=e108]:
+          - generic [ref=e109]:
+            - paragraph [ref=e110]: Phase 5
+            - heading "Trip notes" [level=2] [ref=e111]
+          - paragraph [ref=e112]: /trips/:tripId/notes
+          - generic [ref=e113]: 14-Trip notes or journal screen .png
+        - generic [ref=e114]:
+          - generic [ref=e115]:
+            - paragraph [ref=e116]: Phase 5
+            - heading "Profile and settings" [level=2] [ref=e117]
+          - paragraph [ref=e118]: /profile
+          - generic [ref=e119]: 07-User-Profile-Pages.png
+        - generic [ref=e120]:
+          - generic [ref=e121]:
+            - paragraph [ref=e122]: Phase 7
+            - heading "Admin analytics" [level=2] [ref=e123]
+          - paragraph [ref=e124]: /admin
+          - generic [ref=e125]: 12-Admin Panel Screen.png
+          - strong [ref=e126]: Deferred
