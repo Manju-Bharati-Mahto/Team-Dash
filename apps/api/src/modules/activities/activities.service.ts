@@ -5,6 +5,10 @@ export type ActivitySearchFilters = {
   cityId?: string;
   q?: string;
   category?: string;
+  minCost?: number;
+  maxCost?: number;
+  minDuration?: number;
+  maxDuration?: number;
   limit?: number;
 };
 
@@ -56,11 +60,28 @@ function activityWhere(filters: ActivitySearchFilters): Prisma.ActivityWhereInpu
   return {
     ...(cityId ? { cityId } : {}),
     ...(category ? { category } : {}),
+    ...(filters.minCost !== undefined || filters.maxCost !== undefined
+      ? {
+          estimatedCost: {
+            ...(filters.minCost !== undefined ? { gte: filters.minCost } : {}),
+            ...(filters.maxCost !== undefined ? { lte: filters.maxCost } : {})
+          }
+        }
+      : {}),
+    ...(filters.minDuration !== undefined || filters.maxDuration !== undefined
+      ? {
+          durationMinutes: {
+            ...(filters.minDuration !== undefined ? { gte: filters.minDuration } : {}),
+            ...(filters.maxDuration !== undefined ? { lte: filters.maxDuration } : {})
+          }
+        }
+      : {}),
     ...(q
       ? {
           OR: [
             { name: { contains: q, mode: "insensitive" } },
             { description: { contains: q, mode: "insensitive" } },
+            { city: { name: { contains: q, mode: "insensitive" } } },
             ...(queryCategory ? [{ category: queryCategory }] : [])
           ]
         }

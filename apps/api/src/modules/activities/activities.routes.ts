@@ -1,4 +1,6 @@
 import { Router } from "express";
+import { ActivityCategory } from "@prisma/client";
+import { z, ZodError } from "zod";
 import { requireAuth } from "../../middleware/auth.js";
 import { apiError, success } from "../../shared/apiResponse.js";
 import { asyncRoute } from "../../shared/asyncRoute.js";
@@ -23,14 +25,55 @@ function parseLimit(value: unknown) {
   return parsed;
 }
 
+const activitySearchQuerySchema = z
+  .object({
+    q: z.string().trim().max(120).optional(),
+    cityId: z.string().trim().max(120).optional(),
+    category: z.nativeEnum(ActivityCategory).optional(),
+    minCost: z.coerce.number().min(0).optional(),
+    maxCost: z.coerce.number().min(0).optional(),
+    minDuration: z.coerce.number().int().min(0).optional(),
+    maxDuration: z.coerce.number().int().min(0).optional(),
+    limit: z.coerce.number().int().positive().optional()
+  })
+  .refine((input) => input.minCost === undefined || input.maxCost === undefined || input.maxCost >= input.minCost, {
+    path: ["maxCost"],
+    message: "Max cost must be greater than or equal to min cost."
+  })
+  .refine((input) => input.minDuration === undefined || input.maxDuration === undefined || input.maxDuration >= input.minDuration, {
+    path: ["maxDuration"],
+    message: "Max duration must be greater than or equal to min duration."
+  });
+
+function parseActivitySearchQuery(query: Record<string, unknown>) {
+  try {
+    return activitySearchQuerySchema.parse({
+      q: queryValue(query.q),
+      cityId: queryValue(query.cityId),
+      category: queryValue(query.category)?.toUpperCase(),
+      minCost: queryValue(query.minCost),
+      maxCost: queryValue(query.maxCost),
+      minDuration: queryValue(query.minDuration),
+      maxDuration: queryValue(query.maxDuration),
+      limit: queryValue(query.limit)
+    });
+  } catch (error) {
+    if (error instanceof ZodError) {
+      const details = error.issues.map((issue) => ({ path: issue.path.join("."), message: issue.message }));
+      throw apiError(
+        "VALIDATION_ERROR",
+        details[0]?.message ?? "Activity search filters are invalid.",
+        details
+      );
+    }
+    throw error;
+  }
+}
+
 activitiesRouter.get("/",
   asyncRoute(async (req, res) => {
-    const activities = await searchActivities({
-      cityId: queryValue(req.query.cityId),
-      q: queryValue(req.query.q),
-      category: queryValue(req.query.category),
-      limit: parseLimit(req.query.limit)
-    });
+    const filters = parseActivitySearchQuery(req.query);
+    const activities = await searchActivities({ ...filters, limit: filters.limit ?? parseLimit(req.query.limit) });
 
     res.json(success({ activities }));
   })
