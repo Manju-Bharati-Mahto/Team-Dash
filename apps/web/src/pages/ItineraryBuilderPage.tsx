@@ -2,6 +2,8 @@ import { ArrowRight, CalendarDays, MapPin, Plus, Save, Search, X } from "lucide-
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { ApiError, apiRequest } from "../api/client";
 import { SurfaceCard } from "../components/SurfaceCard";
+import { ActivityBlock, type ActivityBlockAssignment } from "../components/itinerary/ActivityBlock";
+import { InlineActivityPicker } from "../components/itinerary/InlineActivityPicker";
 import { StopCard } from "../components/itinerary/StopCard";
 
 type City = {
@@ -22,6 +24,7 @@ type Stop = {
   departureDate: string;
   description: string | null;
   city: City;
+  stopActivities: ActivityBlockAssignment[];
 };
 type ItineraryTrip = {
   id: string;
@@ -96,6 +99,7 @@ export function ItineraryBuilderPage({ onNavigate, tripId }: ItineraryBuilderPag
   const [citySearchError, setCitySearchError] = useState<string | null>(null);
   const [reorderingStopId, setReorderingStopId] = useState<string | null>(null);
   const [deletingStopId, setDeletingStopId] = useState<string | null>(null);
+  const [removingAssignmentId, setRemovingAssignmentId] = useState<string | null>(null);
 
   async function loadItinerary() {
     setLoading(true);
@@ -238,6 +242,22 @@ export function ItineraryBuilderPage({ onNavigate, tripId }: ItineraryBuilderPag
     }
   }
 
+  async function handleRemoveActivity(stop: Stop, assignment: ActivityBlockAssignment) {
+    const confirmed = window.confirm(`Remove activity: Remove ${assignment.activity.name} from this stop?`);
+    if (!confirmed) return;
+
+    setRemovingAssignmentId(assignment.id);
+    setFormError(null);
+    try {
+      await apiRequest<{ ok: true }>(`/itinerary/trips/${tripId}/stops/${stop.id}/activities/${assignment.id}`, { method: "DELETE" });
+      await loadItinerary();
+    } catch (removeError) {
+      setFormError(builderErrorMessage(removeError));
+    } finally {
+      setRemovingAssignmentId(null);
+    }
+  }
+
   if (loading) {
     return <main className="traveler-page itinerary-builder-page"><section className="page-state-grid"><div className="skeleton-card skeleton-wide" /><div className="skeleton-card" /><div className="skeleton-card" /></section></main>;
   }
@@ -284,7 +304,20 @@ export function ItineraryBuilderPage({ onNavigate, tripId }: ItineraryBuilderPag
                     <div className="form-actions"><button type="submit" disabled={saving}><Save aria-hidden="true" size={16} /> Save stop</button><button type="button" onClick={() => { setEditingStopId(null); setEditForm(null); }}><X aria-hidden="true" size={16} /> Cancel</button></div>
                   </form>
                 ) : (
-                  <p className="stop-description">{stop.description ?? "Add a description to capture plans, arrival notes, or context for this city stop."}</p>
+                  <>
+                    <p className="stop-description">{stop.description ?? "Add a description to capture plans, arrival notes, or context for this city stop."}</p>
+                    <div className="activity-block-list">
+                      {stop.stopActivities.length > 0 ? stop.stopActivities.map((assignment) => (
+                        <ActivityBlock
+                          assignment={assignment}
+                          isRemoving={removingAssignmentId === assignment.id}
+                          key={assignment.id}
+                          onRemove={(selectedAssignment) => void handleRemoveActivity(stop, selectedAssignment)}
+                        />
+                      )) : <p className="itinerary-no-activities">No activities assigned yet. Add one from this stop's city search.</p>}
+                    </div>
+                    <InlineActivityPicker cityId={stop.cityId} cityName={stop.city.name} onAssigned={loadItinerary} stopId={stop.id} tripId={tripId} />
+                  </>
                 )}
               </StopCard>
             );

@@ -150,7 +150,7 @@ export function ItineraryViewPage({ onNavigate, tripId }: ItineraryViewPageProps
                   </header>
                   {stop.description ? <p className="itinerary-stop-copy">{stop.description}</p> : null}
                   <div className="activity-block-list">
-                    {activities.length > 0 ? activities.map((assignment) => <ActivityBlock assignment={assignment} key={assignment.id} />) : <p className="itinerary-no-activities">No activities assigned yet. Plan 03-04 will add assignment controls.</p>}
+                    {activities.length > 0 ? activities.map((assignment) => <ActivityBlock assignment={assignment} key={assignment.id} />) : <p className="itinerary-no-activities">No activities assigned yet. Add activities in the builder to fill this day.</p>}
                   </div>
                 </SurfaceCard>
               );

@@ -1,6 +1,7 @@
 import { ChevronDown, ChevronUp, Edit, MapPin, Trash2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { SurfaceCard } from "../SurfaceCard";
+import type { ActivityBlockAssignment } from "./ActivityBlock";
 
 type City = {
   name: string;
@@ -9,11 +10,13 @@ type City = {
 
 export type StopCardStop = {
   id: string;
+  cityId: string;
   position: number;
   arrivalDate: string;
   departureDate: string;
   description: string | null;
   city: City;
+  stopActivities?: ActivityBlockAssignment[];
 };
 
 type StopCardProps = {

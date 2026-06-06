@@ -1,4 +1,4 @@
-import { Clock, DollarSign } from "lucide-react";
+import { Clock, DollarSign, X } from "lucide-react";
 
 export type ActivityBlockAssignment = {
   id: string;
@@ -18,6 +18,8 @@ export type ActivityBlockAssignment = {
 
 type ActivityBlockProps = {
   assignment: ActivityBlockAssignment;
+  isRemoving?: boolean;
+  onRemove?: (assignment: ActivityBlockAssignment) => void;
 };
 
 function money(value: string | number) {
@@ -31,7 +33,7 @@ function durationLabel(minutes: number) {
   return remaining ? `${hours}h ${remaining}m` : `${hours}h`;
 }
 
-export function ActivityBlock({ assignment }: ActivityBlockProps) {
+export function ActivityBlock({ assignment, isRemoving = false, onRemove }: ActivityBlockProps) {
   return (
     <article className="activity-block">
       <div className="activity-time-pill">
@@ -52,6 +54,11 @@ export function ActivityBlock({ assignment }: ActivityBlockProps) {
           <span><DollarSign aria-hidden="true" size={16} /> {money(assignment.activity.estimatedCost)}</span>
         </div>
       </div>
+      {onRemove ? (
+        <button className="activity-remove-button" type="button" aria-label={`Remove ${assignment.activity.name} from this stop`} disabled={isRemoving} onClick={() => onRemove(assignment)}>
+          <X aria-hidden="true" size={16} /> Remove
+        </button>
+      ) : null}
     </article>
   );
 }

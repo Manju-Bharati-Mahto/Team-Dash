@@ -1766,13 +1766,127 @@
 
 .activity-block {
   display: grid;
-  grid-template-columns: 92px 96px minmax(0, 1fr);
+  grid-template-columns: 92px 96px minmax(0, 1fr) auto;
   gap: var(--space-md);
   align-items: stretch;
   border: 1px solid var(--color-border);
   border-radius: 16px;
   padding: var(--space-sm);
   background: rgba(245, 241, 234, 0.58);
+}
+
+.inline-picker-toggle {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-surface);
+  font-weight: 600;
+}
+
+.inline-activity-picker {
+  display: grid;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: var(--space-md);
+  background: rgba(245, 241, 234, 0.62);
+}
+
+.inline-picker-heading,
+.inline-activity-result {
+  display: grid;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.inline-picker-heading {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.inline-picker-heading h3,
+.inline-activity-result h4 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.inline-picker-heading button,
+.activity-remove-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.inline-picker-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px;
+  gap: var(--space-md);
+}
+
+.inline-picker-controls label,
+.inline-search-field {
+  display: grid;
+  gap: var(--space-xs);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.inline-search-field div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0 var(--space-md);
+  background: var(--color-surface);
+}
+
+.inline-search-field input,
+.inline-picker-controls input {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+}
+
+.inline-activity-results {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.inline-activity-result {
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: var(--space-sm);
+  background: var(--color-surface);
+}
+
+.inline-activity-result p {
+  margin: 0;
+  color: var(--color-muted);
+  line-height: 1.4;
+}
+
+.inline-activity-result button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.activity-remove-button {
+  align-self: center;
+  border-color: rgba(184, 92, 74, 0.38);
+  color: var(--color-danger);
+  background: var(--color-surface);
 }
 
 .activity-time-pill {
@@ -1847,6 +1961,8 @@
   .builder-grid,
   .itinerary-hero,
   .activity-block,
+  .inline-picker-controls,
+  .inline-activity-result,
   .stop-form {
     grid-template-columns: 1fr;
   }
