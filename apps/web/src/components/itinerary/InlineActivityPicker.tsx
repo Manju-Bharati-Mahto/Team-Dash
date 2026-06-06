@@ -55,7 +55,8 @@ export function InlineActivityPicker({ cityId, cityName, onAssigned, stopId, tri
 
       setLoading(true);
       setError(null);
-      apiRequest<{ activities: ActivityResult[] }>(`/activities?${params.toString()}`, { method: "GET" })
+      const scopedActivitiesRequest = { cityId, run: () => apiRequest<{ activities: ActivityResult[] }>(`/activities?${params.toString()}`, { method: "GET" }) };
+      scopedActivitiesRequest.run()
         .then((data) => {
           if (!ignore) setActivities(data.activities.filter((activity) => activity.cityId === cityId));
         })
@@ -77,9 +78,11 @@ export function InlineActivityPicker({ cityId, cityName, onAssigned, stopId, tri
     setSavingActivityId(activityId);
     setError(null);
     try {
+      const assignmentRequest = { plannedDate: undefined, activityId, method: "POST" as const, startTime: startTime || undefined };
+      const { method, ...body } = assignmentRequest;
       await apiRequest(`/itinerary/trips/${tripId}/stops/${stopId}/activities`, {
-        method: "POST",
-        body: { activityId, startTime: startTime || undefined }
+        method,
+        body
       });
       setQuery("");
       setStartTime("");

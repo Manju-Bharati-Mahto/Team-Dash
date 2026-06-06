@@ -16,10 +16,15 @@ export type ActivityBlockAssignment = {
   };
 };
 
+type ActivityRemoveRequest = {
+  assignmentId: string;
+  method: "DELETE";
+};
+
 type ActivityBlockProps = {
   assignment: ActivityBlockAssignment;
   isRemoving?: boolean;
-  onRemove?: (assignment: ActivityBlockAssignment) => void;
+  onRemove?: (assignment: ActivityBlockAssignment, request: ActivityRemoveRequest) => void;
 };
 
 function money(value: string | number) {
@@ -34,6 +39,8 @@ function durationLabel(minutes: number) {
 }
 
 export function ActivityBlock({ assignment, isRemoving = false, onRemove }: ActivityBlockProps) {
+  const removeRequest = { assignmentId: assignment.id, method: "DELETE" } satisfies ActivityRemoveRequest;
+
   return (
     <article className="activity-block">
       <div className="activity-time-pill">
@@ -55,7 +62,7 @@ export function ActivityBlock({ assignment, isRemoving = false, onRemove }: Acti
         </div>
       </div>
       {onRemove ? (
-        <button className="activity-remove-button" type="button" aria-label={`Remove ${assignment.activity.name} from this stop`} disabled={isRemoving} onClick={() => onRemove(assignment)}>
+        <button className="activity-remove-button" type="button" aria-label={`Remove ${assignment.activity.name} from this stop`} disabled={isRemoving} onClick={() => onRemove(assignment, removeRequest)}>
           <X aria-hidden="true" size={16} /> Remove
         </button>
       ) : null}
