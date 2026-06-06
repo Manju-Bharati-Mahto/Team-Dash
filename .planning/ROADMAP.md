@@ -149,10 +149,10 @@
 - [x] 03-03-PLAN.md — Stop reorder/delete plus read-only itinerary timeline with activity-block rendering support
 
 **Wave 4**
-- [ ] 03-04-PLAN.md — Activity search, secure inline assignment/removal, plannedDate validation, and itinerary activity rendering
+- [x] 03-04-PLAN.md — Activity search, secure inline assignment/removal, plannedDate validation, and itinerary activity rendering
 
 **Wave 5**
-- [ ] 03-05-PLAN.md — Dedicated global city/activity search page with category, cost, duration, country, and region filters
+- [x] 03-05-PLAN.md — Dedicated global city/activity search page with category, cost, duration, country, and region filters
 
 ### Phase 4: Trip Budget And Packing Checklist
 

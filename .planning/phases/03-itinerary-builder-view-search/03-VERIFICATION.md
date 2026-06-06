@@ -1,7 +1,7 @@
 ---
 phase: 03-itinerary-builder-view-search
 verified: 2026-06-06T14:14:17Z
-status: human_needed
+status: passed
 score: 5/5 must-haves verified
 overrides_applied: 0
 human_verification:
@@ -14,12 +14,12 @@ human_verification:
 
 **Phase Goal:** Deliver Traveloop's central planning experience: users can discover cities/activities, build ordered multi-city stops, assign activities, and review a structured itinerary.
 **Verified:** 2026-06-06T14:14:17Z
-**Status:** human_needed
-**Re-verification:** No — initial phase-level verification after review remediation commit `cbe8bb2 fix(03): resolve itinerary review blockers`
+**Status:** passed
+**Re-verification:** Human UAT approved on 2026-06-06T19:55:08+05:30 after initial verifier status `human_needed`.
 
 ## Goal Achievement
 
-Phase 03 is functionally implemented and automated verification passed. The remaining verification need is human UAT for visual fidelity/responsive usability of the supplied UI screens.
+Phase 03 is functionally implemented, automated verification passed, and human UAT approved visual fidelity/responsive usability of the supplied UI screens.
 
 ### Observable Truths
 
@@ -29,7 +29,7 @@ Phase 03 is functionally implemented and automated verification passed. The rema
 | 2 | City search is database-backed and supports country/region filtering plus metadata display. | ✓ VERIFIED | `destinations.service.ts` queries `prisma.city.findMany` with q/country/region filters, bounded `take`, and cost/popularity/image fields. Builder and global search pages call `/destinations` and render metadata. `tests/e2e/03-02-search-cities.test.ts` and `03-05-global-search.test.ts` passed. |
 | 3 | Activity search is database-backed and supports type/category, cost, and duration filtering. | ✓ VERIFIED | `activities.routes.ts` validates q/cityId/category/minCost/maxCost/minDuration/maxDuration; `activities.service.ts` builds Prisma `ActivityWhereInput`, filters estimated cost/duration/category/city/text, and returns city metadata. `SearchPage.tsx` sends category/cost/duration/city filters. `tests/e2e/03-05-global-search.test.ts` passed. |
 | 4 | Users can assign and remove activities from stops with planned time/cost/duration data. | ✓ VERIFIED | `assignStopActivity` defaults/validates plannedDate, validates `Activity.cityId === TripStop.cityId`, persists optional HH:mm `startTime`, returns nested activity cost/duration/category, and `removeStopActivity` deletes only `StopActivity`. `InlineActivityPicker`, `StopCard`, and `ActivityBlock` wire add/remove UI. `tests/e2e/03-04-activities.test.ts` passed. |
-| 5 | Itinerary view renders day-wise/city-grouped activity blocks and mode toggle affordance consistent with supplied UI. | ✓ VERIFIED / HUMAN VISUAL CHECK NEEDED | `ItineraryViewPage.tsx` fetches the owned aggregate, sorts stops, renders `DaySelector` with grouped/flat mode, city headers, and `ActivityBlock` children. Automated build and smoke checks passed; visual consistency remains human UAT. |
+| 5 | Itinerary view renders day-wise/city-grouped activity blocks and mode toggle affordance consistent with supplied UI. | ✓ VERIFIED | `ItineraryViewPage.tsx` fetches the owned aggregate, sorts stops, renders `DaySelector` with grouped/flat mode, city headers, and `ActivityBlock` children. Automated build and smoke checks passed; human UAT approved visual/responsive behavior. |
 
 **Score:** 5/5 truths verified
 
@@ -127,7 +127,7 @@ Phase 03 is functionally implemented and automated verification passed. The rema
 
 No unreferenced `TBD`, `FIXME`, or `XXX` blockers were found in relevant Phase 03 source files.
 
-### Human Verification Required
+### Human Verification
 
 #### 1. Visual and Responsive UAT for Phase 03 Pages
 
@@ -135,11 +135,13 @@ No unreferenced `TBD`, `FIXME`, or `XXX` blockers were found in relevant Phase 0
 
 **Expected:** Pages follow supplied Traveloop visual direction, remain responsive, controls are usable, empty/loading/error states are understandable, and no edit controls appear on the read-only itinerary view.
 
+**Result:** Passed — approved by user after checking the running local app.
+
 **Why human:** Automated checks prove data flow and APIs, but visual fidelity, responsive quality, and interaction feel require human/browser evaluation.
 
 ### Gaps Summary
 
-No blocking functional gaps found. Automated build/test/smoke/schema/key-link verification supports that the Phase 03 goal is achieved in code. Status is `human_needed` only because visual/responsive UAT remains outside reliable static or smoke-script verification.
+No blocking functional gaps found. Automated build/test/smoke/schema/key-link verification supports that the Phase 03 goal is achieved in code, and human visual/responsive UAT has been approved.
 
 ---
 
